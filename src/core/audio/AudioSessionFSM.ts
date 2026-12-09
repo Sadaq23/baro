@@ -68,7 +68,7 @@ export class AudioSessionFSM {
     }
   }
 
-  public async playNative(url: string, rate: 1.0 | 0.75 = 1.0): Promise<void> {
+  public async playNative(url: string, rate = 1.0): Promise<void> {
     this.stopAll();
     const audio = new Audio(url);
     audio.playbackRate = rate;

@@ -24,21 +24,18 @@ def content_hash(text: str, voice: str) -> str:
 async def synth_safe(text: str, voice: str, out_path: Path, retries: int = 3) -> None:
     if out_path.exists() and out_path.stat().st_size > 600:
         return
-
     tmp_path = out_path.with_suffix(".tmp.mp3")
     for attempt in range(1, retries + 1):
         async with SEM:
-            await asyncio.sleep(random.uniform(0.45, 0.95))
+            await asyncio.sleep(random.uniform(0.4, 0.85))
             try:
                 communicate = edge_tts.Communicate(text, voice)
                 audio_bytes = bytearray()
                 async for chunk in communicate.stream():
                     if chunk["type"] == "audio":
                         audio_bytes.extend(chunk["data"])
-
                 if len(audio_bytes) < 600:
-                    raise RuntimeError("Received empty/0-byte audio stream")
-
+                    raise RuntimeError("Empty audio")
                 tmp_path.write_bytes(audio_bytes)
                 if shutil.which("ffmpeg"):
                     subprocess.run(
@@ -53,7 +50,7 @@ async def synth_safe(text: str, voice: str, out_path: Path, retries: int = 3) ->
             except Exception as e:
                 tmp_path.unlink(missing_ok=True)
                 if attempt == retries:
-                    raise RuntimeError(f"Failed TTS for '{text}' ({voice}): {e}")
+                    raise RuntimeError(f"Failed TTS for '{text}': {e}")
                 await asyncio.sleep(2 ** attempt)
 
 async def main(input_json_path: str, with_somali: bool):
@@ -62,18 +59,16 @@ async def main(input_json_path: str, with_somali: bool):
 
     missing_svgs = set()
     for frame in pack.frames:
-        if not (STATIC_DIR / frame.sceneSvg).exists():
-            missing_svgs.add(frame.sceneSvg)
+        if not (STATIC_DIR / frame.sceneSvg).exists(): missing_svgs.add(frame.sceneSvg)
         for slot in frame.slots:
-            if not (STATIC_DIR / slot.svgAsset).exists():
-                missing_svgs.add(slot.svgAsset)
+            if not (STATIC_DIR / slot.svgAsset).exists(): missing_svgs.add(slot.svgAsset)
     for dlg in pack.dialogues:
-        if not (STATIC_DIR / dlg.sceneSvg).exists():
-            missing_svgs.add(dlg.sceneSvg)
-        if not (STATIC_DIR / dlg.avatarSvg).exists():
-            missing_svgs.add(dlg.avatarSvg)
+        if not (STATIC_DIR / dlg.sceneSvg).exists(): missing_svgs.add(dlg.sceneSvg)
+        if not (STATIC_DIR / dlg.avatarSvg).exists(): missing_svgs.add(dlg.avatarSvg)
+    for st in pack.starters:
+        if not (STATIC_DIR / st.svgAsset).exists(): missing_svgs.add(st.svgAsset)
     if missing_svgs:
-        raise FileNotFoundError(f"Missing SVG files in static/: {sorted(missing_svgs)}")
+        raise FileNotFoundError(f"Missing SVGs in static/: {sorted(missing_svgs)}")
 
     tasks = []
     used_hashes = set()
@@ -107,6 +102,21 @@ async def main(input_json_path: str, with_somali: bool):
                 opt.audioEnHash = o_file
                 used_hashes.add(o_file)
                 tasks.append(synth_safe(opt.textEn, VOICE_EN, AUDIO_DIR / o_file))
+
+    for st in pack.starters:
+        en_file = content_hash(st.phraseEn, VOICE_EN)
+        so_file = content_hash(st.tipSo, VOICE_SO)
+        st.audioEnHash = en_file
+        st.audioSoHash = so_file
+        used_hashes.update([en_file, so_file])
+        tasks.append(synth_safe(st.phraseEn, VOICE_EN, AUDIO_DIR / en_file))
+        tasks.append(synth_safe(st.tipSo, VOICE_SO, AUDIO_DIR / so_file))
+
+    for street in pack.streets:
+        en_file = content_hash(street.exampleEn, VOICE_PARTNER)
+        street.audioBookHash = en_file
+        used_hashes.add(en_file)
+        tasks.append(synth_safe(street.exampleEn, VOICE_PARTNER, AUDIO_DIR / en_file))
 
     await asyncio.gather(*tasks)
 

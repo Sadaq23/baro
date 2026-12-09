@@ -48,5 +48,25 @@
     "titleEn": "Real-Life Conversations",
     "titleSo": "Sheekooyin Dhab ah",
     "sizeKb": 352
+  },
+  "pack_starter_00": {
+    "packId": "pack_starter_00",
+    "version": 1,
+    "level": "L0_BEGINNER",
+    "kind": "starter_vocab",
+    "file": "pack_starter_00_v1.json",
+    "titleEn": "Zero-English Starter",
+    "titleSo": "Bilowga (Zero English)",
+    "sizeKb": 167
+  },
+  "pack_street_07": {
+    "packId": "pack_street_07",
+    "version": 1,
+    "level": "L1_SENTENCE",
+    "kind": "street_speed",
+    "file": "pack_street_07_v1.json",
+    "titleEn": "Street-Speed Listening",
+    "titleSo": "Hadalka Dhaqsaha leh",
+    "sizeKb": 42
   }
 }

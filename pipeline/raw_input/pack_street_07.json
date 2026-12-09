@@ -1,0 +1,82 @@
+{
+  "packId": "pack_street_07",
+  "version": 1,
+  "level": "L1_SENTENCE",
+  "kind": "street_speed",
+  "titleEn": "Street-Speed Listening",
+  "titleSo": "Hadalka Dhaqsaha leh",
+  "streets": [
+    {
+      "id": "str_gonna",
+      "streetPhrase": "gonna",
+      "bookPhrase": "going to",
+      "exampleEn": "I am going to go to work now.",
+      "exampleSo": "Hadda shaqada ayaan aadayaa.",
+      "tipSo": "Dadka u dhashay Ingiriisiga 'going to' waxay u soo gaabiyaan 'gonna' marka ay dhaqso u hadlayaan.",
+      "distractorEn": "I finished work yesterday."
+    },
+    {
+      "id": "str_wanna",
+      "streetPhrase": "wanna",
+      "bookPhrase": "want to",
+      "exampleEn": "Do you want to take a break now?",
+      "exampleSo": "Ma rabtaa inaad hadda nasasho qaadato?",
+      "tipSo": "'Want to' waxaa inta badan lagu maqlaa sidii 'wanna' (Do you wanna...).",
+      "distractorEn": "What time does the bus arrive?"
+    },
+    {
+      "id": "str_lemme",
+      "streetPhrase": "lemme",
+      "bookPhrase": "let me",
+      "exampleEn": "Let me check my schedule first.",
+      "exampleSo": "Aan marka hore eego jadwalkayga.",
+      "tipSo": "Marka qofku dhaho 'lemme check', micnaheedu waa 'let me check' (aan hubiyo).",
+      "distractorEn": "Please sign at the bottom."
+    },
+    {
+      "id": "str_gotta",
+      "streetPhrase": "gotta",
+      "bookPhrase": "have got to",
+      "exampleEn": "I have got to catch the next bus.",
+      "exampleSo": "Waa inaan gaaro baska xiga.",
+      "tipSo": "'Gotta' micnaheedu waa 'waa inaan / khasab bay igu tahay'.",
+      "distractorEn": "I have a high fever today."
+    },
+    {
+      "id": "str_couldja",
+      "streetPhrase": "couldja",
+      "bookPhrase": "could you",
+      "exampleEn": "Could you help me with this form?",
+      "exampleSo": "Ma iga caawin kartaa foomkan?",
+      "tipSo": "Hadalka dhaqsaha leh, 'could you' wuxuu u dhawaaqaa sidii hal eray oo ah 'couldja'.",
+      "distractorEn": "Where can I find the pharmacy?"
+    },
+    {
+      "id": "str_gimme",
+      "streetPhrase": "gimme",
+      "bookPhrase": "give me",
+      "exampleEn": "Give me one second please.",
+      "exampleSo": "Fadlan hal ilbiriqsi i sii.",
+      "tipSo": "'Give me' waxaa loo soo gaabiyaa 'gimme' sheekooyinka caadiga ah.",
+      "distractorEn": "Can I pay by card?"
+    },
+    {
+      "id": "str_whatcha",
+      "streetPhrase": "whatcha",
+      "bookPhrase": "what are you",
+      "exampleEn": "What are you looking for today?",
+      "exampleSo": "Maxaad raadinaysaa maanta?",
+      "tipSo": "Dukaamada dhexdiisa shaqaaluhu waxay dhahaan 'Whatcha looking for?' (What are you looking for?).",
+      "distractorEn": "Sorry I am late today."
+    },
+    {
+      "id": "str_hafta",
+      "streetPhrase": "hafta",
+      "bookPhrase": "have to",
+      "exampleEn": "You have to sign on this line.",
+      "exampleSo": "Waa inaad saxiixdo xariiqdan.",
+      "tipSo": "'Have to' waxaa inta badan loogu dhawaaqaa sidii 'hafta' (You hafta sign here).",
+      "distractorEn": "Thank you for your patience."
+    }
+  ]
+}

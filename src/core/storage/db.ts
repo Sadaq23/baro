@@ -1,7 +1,30 @@
 import Dexie, { type Table } from 'dexie';
 
 export type PackLevel = 'L0_BEGINNER' | 'L1_SENTENCE' | 'L2_ROLEPLAY';
-export type PackKind = 'starter_vocab' | 'sentence_frame' | 'dialogue';
+export type PackKind = 'starter_vocab' | 'sentence_frame' | 'dialogue' | 'street_speed';
+
+export interface StarterItem {
+  id: string;
+  titleEn: string;
+  titleSo: string;
+  phraseEn: string;
+  phraseSo: string;
+  tipSo: string;
+  svgAsset: string;
+  audioEnHash?: string | null;
+  audioSoHash?: string | null;
+}
+
+export interface StreetSpeedItem {
+  id: string;
+  streetPhrase: string;
+  bookPhrase: string;
+  exampleEn: string;
+  exampleSo: string;
+  tipSo: string;
+  distractorEn: string;
+  audioBookHash?: string | null;
+}
 
 export interface SlotOption {
   id: string;

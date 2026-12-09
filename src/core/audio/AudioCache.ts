@@ -8,6 +8,8 @@ export function extractAudioUrls(items: any[]): string[] {
     if (!obj || typeof obj !== 'object') return;
     if (typeof obj.audioEnHash === 'string' && obj.audioEnHash) set.add(`/audio/${obj.audioEnHash}`);
     if (typeof obj.audioSoHash === 'string' && obj.audioSoHash) set.add(`/audio/${obj.audioSoHash}`);
+    if (typeof obj.audioStreetHash === 'string' && obj.audioStreetHash) set.add(`/audio/${obj.audioStreetHash}`);
+    if (typeof obj.audioBookHash === 'string' && obj.audioBookHash) set.add(`/audio/${obj.audioBookHash}`);
     if (Array.isArray(obj)) obj.forEach(scan);
     else Object.values(obj).forEach(scan);
   };

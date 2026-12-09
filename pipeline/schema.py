@@ -3,7 +3,7 @@ from pydantic import BaseModel, Field, model_validator
 
 SoundTrap = Literal["P_B", "V_F", "TH"]
 PackLevel = Literal["L0_BEGINNER", "L1_SENTENCE", "L2_ROLEPLAY"]
-PackKind = Literal["starter_vocab", "sentence_frame", "dialogue"]
+PackKind = Literal["starter_vocab", "sentence_frame", "dialogue", "street_speed"]
 
 class SlotOption(BaseModel):
     id: str = Field(pattern=r"^opt_[a-z0-9_]+$")
@@ -58,6 +58,27 @@ class DialogueScenario(BaseModel):
     closingSo: str = Field(min_length=3)
     closingAudioEnHash: Optional[str] = None
 
+class StarterItem(BaseModel):
+    id: str = Field(pattern=r"^st_[a-z0-9_]+$")
+    titleEn: str
+    titleSo: str
+    phraseEn: str
+    phraseSo: str
+    tipSo: str
+    svgAsset: str = Field(pattern=r"^[a-z0-9_/-]+\.svg$")
+    audioEnHash: Optional[str] = None
+    audioSoHash: Optional[str] = None
+
+class StreetSpeedItem(BaseModel):
+    id: str = Field(pattern=r"^str_[a-z0-9_]+$")
+    streetPhrase: str
+    bookPhrase: str
+    exampleEn: str
+    exampleSo: str
+    tipSo: str
+    distractorEn: str
+    audioBookHash: Optional[str] = None
+
 class LessonPack(BaseModel):
     packId: str = Field(pattern=r"^pack_[a-z0-9_]+$")
     version: int = Field(ge=1)
@@ -67,6 +88,8 @@ class LessonPack(BaseModel):
     titleSo: str
     frames: List[SentenceFrame] = []
     dialogues: List[DialogueScenario] = []
+    starters: List[StarterItem] = []
+    streets: List[StreetSpeedItem] = []
 
     @model_validator(mode="after")
     def check_content(self):
@@ -74,4 +97,8 @@ class LessonPack(BaseModel):
             raise ValueError("sentence_frame pack must contain frames")
         if self.kind == "dialogue" and len(self.dialogues) == 0:
             raise ValueError("dialogue pack must contain dialogues")
+        if self.kind == "starter_vocab" and len(self.starters) == 0:
+            raise ValueError("starter_vocab pack must contain starters")
+        if self.kind == "street_speed" and len(self.streets) == 0:
+            raise ValueError("street_speed pack must contain streets")
         return self
