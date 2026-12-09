@@ -18,6 +18,7 @@ export function extractAudioUrls(items: any[]): string[] {
 }
 
 export async function isPackCached(items: any[]): Promise<boolean> {
+  if (typeof window !== 'undefined' && (window as any).Capacitor?.isNativePlatform?.()) return true;
   if (typeof caches === 'undefined') return false;
   const urls = extractAudioUrls(items);
   if (urls.length === 0) return false;

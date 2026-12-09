@@ -21,6 +21,9 @@ function getSpeechCtor(): (new () => SpeechRecLike) & { available?: (opts: any) 
 }
 
 export async function detectSpeechMode(): Promise<SpeechMode> {
+  if (typeof window !== 'undefined' && (window as any).Capacitor?.isNativePlatform?.()) {
+    return 'UNSUPPORTED';
+  }
   const Ctor = getSpeechCtor();
   if (!Ctor) return 'UNSUPPORTED';
 
