@@ -21,9 +21,13 @@ export async function isPackCached(items: any[]): Promise<boolean> {
   if (typeof caches === 'undefined') return false;
   const urls = extractAudioUrls(items);
   if (urls.length === 0) return false;
-  const cache = await caches.open(AUDIO_CACHE_NAME);
-  const checks = await Promise.all(urls.map((u) => cache.match(u)));
-  return checks.every(Boolean);
+  try {
+    const cache = await caches.open(AUDIO_CACHE_NAME);
+    const checks = await Promise.all(urls.map((u) => cache.match(u)));
+    return checks.every(Boolean);
+  } catch {
+    return false;
+  }
 }
 
 export async function cachePackAudio(
