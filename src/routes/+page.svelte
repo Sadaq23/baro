@@ -6,8 +6,8 @@
     type PackIndexEntry,
     type SentenceFrame,
     type StarterItem,
-    type StreetSpeedItem,
-    type StoredPack
+    type StoredPack,
+    type StreetSpeedItem
   } from '../core/storage/db';
   import { AudioSessionFSM, type AudioState } from '../core/audio/AudioSessionFSM';
   import { cachePackAudio, evictPackAudio, isPackCached } from '../core/audio/AudioCache';
@@ -40,6 +40,7 @@
   let initialSlotIdx = $state(0);
   let audioState = $state<AudioState>('IDLE');
   let loading = $state(true);
+  let fatalUiError = $state('');
 
   let stats = $state<DashboardStats>({
     todayXp: 0,
@@ -99,6 +100,20 @@
   }
 
   onMount(async () => {
+    window.addEventListener('error', (e) => {
+      fatalUiError = `JS Error: ${e.message}`;
+    });
+    window.addEventListener('unhandledrejection', (e) => {
+      fatalUiError = `Async Error: ${e.reason?.message || e.reason}`;
+    });
+
+    // Register Service Worker ONLY on Web/PWA, never inside Capacitor Android APK
+    const isNativeCap =
+      typeof window !== 'undefined' && Boolean((window as any).Capacitor?.isNativePlatform?.());
+    if (!isNativeCap && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/service-worker.js').catch(() => {});
+    }
+
     try {
       const idxRes = await fetch('/data/packs_index.json');
       const idx = await idxRes.json();
@@ -109,7 +124,13 @@
         if (!existing || existing.version < entry.version) {
           const res = await fetch(`/data/${entry.file}`);
           const rawPack = await res.json();
-          const items = rawPack.frames?.length ? rawPack.frames : rawPack.dialogues?.length ? rawPack.dialogues : rawPack.starters?.length ? rawPack.starters : rawPack.streets || rawPack.items || [];
+          const items = rawPack.frames?.length
+            ? rawPack.frames
+            : rawPack.dialogues?.length
+            ? rawPack.dialogues
+            : rawPack.starters?.length
+            ? rawPack.starters
+            : rawPack.streets || rawPack.items || [];
           await db.packs.put({
             packId: rawPack.packId,
             version: rawPack.version,
@@ -123,7 +144,7 @@
         }
       }
     } catch {
-      // Offline fallback
+      // Offline fallback: load packs stored locally in IndexedDB
     }
 
     allPacks = (await db.packs.toArray()).sort((a, b) =>
@@ -154,7 +175,12 @@
     downloadingOffline = false;
   }
 
-  async function handleScoreRecorded(itemId: string, scorePct: number, wasHiddenRecall: boolean, passed = true) {
+  async function handleScoreRecorded(
+    itemId: string,
+    scorePct: number,
+    wasHiddenRecall: boolean,
+    passed = true
+  ) {
     const item = activeItems[currentIdx] as { id: string } | undefined;
     const res = await recordAttempt(
       itemId,
@@ -216,6 +242,12 @@
       </div>
     </header>
 
+    {#if fatalUiError}
+      <div class="bg-rose-100 border border-rose-300 text-rose-950 rounded-2xl p-3 text-xs font-mono break-all">
+        {fatalUiError}
+      </div>
+    {/if}
+
     {#if loading}
       <div class="bg-white rounded-3xl p-8 text-center text-sm text-slate-500">
         Waa la diyaarinayaa...
@@ -256,40 +288,51 @@
         </div>
       {/if}
 
-      {#if activeTab === 'LESSONS' && activePack.kind === 'starter_vocab'}
-        <StarterCard item={activeItems[currentIdx] as StarterItem} {fsm} {audioState} onScoreRecorded={handleScoreRecorded} />
-      {:else if activeTab === 'LESSONS' && activePack.kind === 'street_speed'}
-        <StreetSpeedCard item={activeItems[currentIdx] as StreetSpeedItem} {fsm} onScoreRecorded={handleScoreRecorded} />
-      {:else if activeTab === 'LESSONS' && activePack.kind === 'sentence_frame'}
-        <LessonCard
-          frame={activeItems[currentIdx] as SentenceFrame}
-          packFrames={activeItems as SentenceFrame[]}
-          {initialSlotIdx}
-          {fsm}
-          {audioState}
-          onScoreRecorded={handleScoreRecorded}
-        />
-      {:else if activeTab === 'ROLEPLAY' && activePack.kind === 'dialogue'}
-        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-          {#each activeItems as dlg, i}
-            <button
-              type="button"
-              onclick={() => { fsm.stopAll(); currentIdx = i; }}
-              class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold border transition {i === currentIdx
-                ? 'bg-teal-700 text-white border-teal-700'
-                : 'bg-white text-slate-700 border-slate-200'}"
-            >
-              {(dlg as DialogueScenario).titleSo}
-            </button>
-          {/each}
-        </div>
+      {#if activeItems[currentIdx]}
+        {#if activeTab === 'LESSONS' && activePack.kind === 'starter_vocab'}
+          <StarterCard
+            item={activeItems[currentIdx] as StarterItem}
+            {fsm}
+            {audioState}
+            onScoreRecorded={handleScoreRecorded}
+          />
+        {:else if activeTab === 'LESSONS' && activePack.kind === 'street_speed'}
+          <StreetSpeedCard
+            item={activeItems[currentIdx] as StreetSpeedItem}
+            {fsm}
+            onScoreRecorded={handleScoreRecorded}
+          />
+        {:else if activeTab === 'LESSONS' && activePack.kind === 'sentence_frame'}
+          <LessonCard
+            frame={activeItems[currentIdx] as SentenceFrame}
+            packFrames={activeItems as SentenceFrame[]}
+            {initialSlotIdx}
+            {fsm}
+            {audioState}
+            onScoreRecorded={handleScoreRecorded}
+          />
+        {:else if activeTab === 'ROLEPLAY' && activePack.kind === 'dialogue'}
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            {#each activeItems as dlg, i}
+              <button
+                type="button"
+                onclick={() => { fsm.stopAll(); currentIdx = i; }}
+                class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold border transition {i === currentIdx
+                  ? 'bg-teal-700 text-white border-teal-700'
+                  : 'bg-white text-slate-700 border-slate-200'}"
+              >
+                {(dlg as DialogueScenario).titleSo}
+              </button>
+            {/each}
+          </div>
 
-        <DialogueCard
-          scenario={activeItems[currentIdx] as DialogueScenario}
-          {fsm}
-          {audioState}
-          onScoreRecorded={handleScoreRecorded}
-        />
+          <DialogueCard
+            scenario={activeItems[currentIdx] as DialogueScenario}
+            {fsm}
+            {audioState}
+            onScoreRecorded={handleScoreRecorded}
+          />
+        {/if}
       {/if}
 
       <div class="flex items-center justify-between pt-1">
