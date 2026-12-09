@@ -1,0 +1,140 @@
+{
+  "packId": "pack_errands_04",
+  "version": 1,
+  "level": "L1_SENTENCE",
+  "kind": "sentence_frame",
+  "titleEn": "Shopping, Bus & Home",
+  "titleSo": "Dukaanka, Baska & Guriga",
+  "frames": [
+    {
+      "id": "frm_e_bus_01",
+      "packId": "pack_errands_04",
+      "templateEn": "Does this bus go to {slot}?",
+      "templateSo": "Baskani ma aadaa {slot}?",
+      "grammarBridgeSo": "Kahor inta aadan baska raacin, weydii darawalka 'Does this bus go to...?' si aadan u lumin.",
+      "sceneSvg": "svg/scene_errands.svg",
+      "slots": [
+        { "id": "opt_e_center", "wordEn": "the city center", "wordSo": "bartamaha magaalada", "fullSentenceEn": "Does this bus go to the city center?", "fullSentenceSo": "Baskani ma aadaa bartamaha magaalada?", "svgAsset": "svg/opt_bus.svg", "soundTraps": ["TH"] },
+        { "id": "opt_e_hospital", "wordEn": "the hospital", "wordSo": "isbitaalka", "fullSentenceEn": "Does this bus go to the hospital?", "fullSentenceSo": "Baskani ma aadaa isbitaalka?", "svgAsset": "svg/opt_pharmacy.svg", "soundTraps": ["P_B", "TH"] },
+        { "id": "opt_e_station", "wordEn": "the main station", "wordSo": "boosteejada weyn", "fullSentenceEn": "Does this bus go to the main station?", "fullSentenceSo": "Baskani ma aadaa boosteejada weyn?", "svgAsset": "svg/opt_train.svg", "soundTraps": ["TH"] }
+      ]
+    },
+    {
+      "id": "frm_e_reach_01",
+      "packId": "pack_errands_04",
+      "templateEn": "Please tell me when we reach {slot}.",
+      "templateSo": "Fadlan ii sheeg marka aan gaarno {slot}.",
+      "grammarBridgeSo": "Haddii aadan meesha aqoon, codsigan wuxuu darawalka ka dhigayaa inuu ku xasuusiyo marka la gaaro.",
+      "sceneSvg": "svg/scene_errands.svg",
+      "slots": [
+        { "id": "opt_e_nextstop", "wordEn": "the next stop", "wordSo": "joogsiga xiga", "fullSentenceEn": "Please tell me when we reach the next stop.", "fullSentenceSo": "Fadlan ii sheeg marka aan gaarno joogsiga xiga.", "svgAsset": "svg/opt_bus.svg", "soundTraps": ["P_B", "TH"] },
+        { "id": "opt_e_market", "wordEn": "the market", "wordSo": "suuqa", "fullSentenceEn": "Please tell me when we reach the market.", "fullSentenceSo": "Fadlan ii sheeg marka aan gaarno suuqa.", "svgAsset": "svg/opt_pin.svg", "soundTraps": ["P_B", "TH"] },
+        { "id": "opt_e_clinic", "wordEn": "the clinic", "wordSo": "rugta caafimaadka", "fullSentenceEn": "Please tell me when we reach the clinic.", "fullSentenceSo": "Fadlan ii sheeg marka aan gaarno rugta caafimaadka.", "svgAsset": "svg/opt_pharmacy.svg", "soundTraps": ["P_B", "TH"] }
+      ]
+    },
+    {
+      "id": "frm_e_size_01",
+      "packId": "pack_errands_04",
+      "templateEn": "Do you have this in {slot}?",
+      "templateSo": "Ma haysaa kan oo leh {slot}?",
+      "grammarBridgeSo": "Dukaanka dharka, 'Do you have this in...?' waxaa lagu weydiiyaa cabbirka (size) ama midabka (color).",
+      "sceneSvg": "svg/scene_errands.svg",
+      "slots": [
+        { "id": "opt_e_smaller", "wordEn": "a smaller size", "wordSo": "cabbir ka yar", "fullSentenceEn": "Do you have this in a smaller size?", "fullSentenceSo": "Ma haysaa kan oo leh cabbir ka yar?", "svgAsset": "svg/opt_ticket.svg", "soundTraps": ["V_F", "TH"] },
+        { "id": "opt_e_larger", "wordEn": "a larger size", "wordSo": "cabbir ka weyn", "fullSentenceEn": "Do you have this in a larger size?", "fullSentenceSo": "Ma haysaa kan oo leh cabbir ka weyn?", "svgAsset": "svg/opt_ticket.svg", "soundTraps": ["V_F", "TH"] },
+        { "id": "opt_e_color", "wordEn": "another color", "wordSo": "midab kale", "fullSentenceEn": "Do you have this in another color?", "fullSentenceSo": "Ma haysaa kan oo leh midab kale?", "svgAsset": "svg/opt_ticket.svg", "soundTraps": ["V_F", "TH"] }
+      ]
+    },
+    {
+      "id": "frm_e_return_01",
+      "packId": "pack_errands_04",
+      "templateEn": "I would like to return {slot}.",
+      "templateSo": "Waxaan rabaa inaan soo celiyo {slot}.",
+      "grammarBridgeSo": "Marka aad shay iibsatay celinayso, 'I would like to return...' waa hab xushmad leh oo cad.",
+      "sceneSvg": "svg/scene_errands.svg",
+      "slots": [
+        { "id": "opt_e_shoes", "wordEn": "these shoes", "wordSo": "kabahan", "fullSentenceEn": "I would like to return these shoes.", "fullSentenceSo": "Waxaan rabaa inaan soo celiyo kabahan.", "svgAsset": "svg/opt_repeat.svg", "soundTraps": ["TH"] },
+        { "id": "opt_e_shirt", "wordEn": "this shirt", "wordSo": "shaarkan", "fullSentenceEn": "I would like to return this shirt.", "fullSentenceSo": "Waxaan rabaa inaan soo celiyo shaarkan.", "svgAsset": "svg/opt_repeat.svg", "soundTraps": ["TH"] },
+        { "id": "opt_e_item", "wordEn": "this item", "wordSo": "shaygan", "fullSentenceEn": "I would like to return this item.", "fullSentenceSo": "Waxaan rabaa inaan soo celiyo shaygan.", "svgAsset": "svg/opt_repeat.svg", "soundTraps": ["TH"] }
+      ]
+    },
+    {
+      "id": "frm_e_receipt_01",
+      "packId": "pack_errands_04",
+      "templateEn": "Can I get a receipt for {slot}?",
+      "templateSo": "Ma heli karaa rasiidka {slot}?",
+      "grammarBridgeSo": "Erayga 'receipt' xarafka 'p' laguma dhawaaqo (waxaa loo akhriyaa 'risiid'). Mar walba codso rasiidkaaga!",
+      "sceneSvg": "svg/scene_errands.svg",
+      "slots": [
+        { "id": "opt_e_purchase", "wordEn": "this purchase", "wordSo": "alaabtan aan iibsaday", "fullSentenceEn": "Can I get a receipt for this purchase?", "fullSentenceSo": "Ma heli karaa rasiidka alaabtan aan iibsaday?", "svgAsset": "svg/opt_pay.svg", "soundTraps": ["P_B", "TH"] },
+        { "id": "opt_e_rent", "wordEn": "the rent", "wordSo": "kirada guriga", "fullSentenceEn": "Can I get a receipt for the rent?", "fullSentenceSo": "Ma heli karaa rasiidka kirada guriga?", "svgAsset": "svg/opt_home.svg", "soundTraps": ["TH"] },
+        { "id": "opt_e_deposit", "wordEn": "the deposit", "wordSo": "lacagta dammaanadda", "fullSentenceEn": "Can I get a receipt for the deposit?", "fullSentenceSo": "Ma heli karaa rasiidka lacagta dammaanadda?", "svgAsset": "svg/opt_pay.svg", "soundTraps": ["P_B", "TH"] }
+      ]
+    },
+    {
+      "id": "frm_e_broken_01",
+      "packId": "pack_errands_04",
+      "templateEn": "Something is broken in {slot}.",
+      "templateSo": "Wax baa ka jabay {slot}.",
+      "grammarBridgeSo": "Haddii guriga wax ka xumaado, u sheeg mulkiilaha adigoo isticmaalaya 'Something is broken in...'.",
+      "sceneSvg": "svg/scene_errands.svg",
+      "slots": [
+        { "id": "opt_e_sink", "wordEn": "the kitchen sink", "wordSo": "weel-dhaqaha jikada", "fullSentenceEn": "Something is broken in the kitchen sink.", "fullSentenceSo": "Wax baa ka jabay weel-dhaqaha jikada.", "svgAsset": "svg/opt_home.svg", "soundTraps": ["TH"] },
+        { "id": "opt_e_light", "wordEn": "the bathroom light", "wordSo": "nalka musqusha", "fullSentenceEn": "Something is broken in the bathroom light.", "fullSentenceSo": "Wax baa ka jabay nalka musqusha.", "svgAsset": "svg/opt_home.svg", "soundTraps": ["TH"] },
+        { "id": "opt_e_door", "wordEn": "the front door", "wordSo": "albaabka hore", "fullSentenceEn": "Something is broken in the front door.", "fullSentenceSo": "Wax baa ka jabay albaabka hore.", "svgAsset": "svg/opt_home.svg", "soundTraps": ["TH"] }
+      ]
+    },
+    {
+      "id": "frm_e_fix_01",
+      "packId": "pack_errands_04",
+      "templateEn": "When will someone come to fix {slot}?",
+      "templateSo": "Goorma ayaa qof imaanayaa si uu u hagaajiyo {slot}?",
+      "grammarBridgeSo": "'When will someone come to fix...?' waxay weydiisaa goorta farsamayaqaanku imaanayo.",
+      "sceneSvg": "svg/scene_errands.svg",
+      "slots": [
+        { "id": "opt_e_heater", "wordEn": "the heater", "wordSo": "kuleyliyaha", "fullSentenceEn": "When will someone come to fix the heater?", "fullSentenceSo": "Goorma ayaa qof imaanayaa si uu u hagaajiyo kuleyliyaha?", "svgAsset": "svg/opt_home.svg", "soundTraps": ["TH"] },
+        { "id": "opt_e_pipe", "wordEn": "the water pipe", "wordSo": "tuubada biyaha", "fullSentenceEn": "When will someone come to fix the water pipe?", "fullSentenceSo": "Goorma ayaa qof imaanayaa si uu u hagaajiyo tuubada biyaha?", "svgAsset": "svg/opt_home.svg", "soundTraps": ["P_B", "TH"] },
+        { "id": "opt_e_lock", "wordEn": "the door lock", "wordSo": "qufulka albaabka", "fullSentenceEn": "When will someone come to fix the door lock?", "fullSentenceSo": "Goorma ayaa qof imaanayaa si uu u hagaajiyo qufulka albaabka?", "svgAsset": "svg/opt_home.svg", "soundTraps": ["TH"] }
+      ]
+    },
+    {
+      "id": "frm_e_open_01",
+      "packId": "pack_errands_04",
+      "templateEn": "I need to open {slot}.",
+      "templateSo": "Waxaan u baahanahay inaan furto {slot}.",
+      "grammarBridgeSo": "'I need to open...' waxaa lagu codsadaa furitaanka koonto bangi, kaar taleefan, ama iimayl.",
+      "sceneSvg": "svg/scene_errands.svg",
+      "slots": [
+        { "id": "opt_e_bank", "wordEn": "a bank account", "wordSo": "koonto bangi", "fullSentenceEn": "I need to open a bank account.", "fullSentenceSo": "Waxaan u baahanahay inaan furto koonto bangi.", "svgAsset": "svg/opt_pay.svg", "soundTraps": ["P_B"] },
+        { "id": "opt_e_sim", "wordEn": "a new SIM card", "wordSo": "kaar cusub (SIM)", "fullSentenceEn": "I need to open a new SIM card.", "fullSentenceSo": "Waxaan u baahanahay inaan furto kaar cusub.", "svgAsset": "svg/opt_phone.svg", "soundTraps": ["P_B"] },
+        { "id": "opt_e_email", "wordEn": "an email address", "wordSo": "cinwaan iimayl", "fullSentenceEn": "I need to open an email address.", "fullSentenceSo": "Waxaan u baahanahay inaan furto cinwaan iimayl.", "svgAsset": "svg/opt_phone.svg", "soundTraps": ["P_B"] }
+      ]
+    },
+    {
+      "id": "frm_e_sign_01",
+      "packId": "pack_errands_04",
+      "templateEn": "Where do I sign {slot}?",
+      "templateSo": "Xaggee saxiixaa {slot}?",
+      "grammarBridgeSo": "Marka aad foom saxiixayso, weydii 'Where do I sign?' si aadan meel khaldan u saxiixin.",
+      "sceneSvg": "svg/scene_errands.svg",
+      "slots": [
+        { "id": "opt_e_line", "wordEn": "on this line", "wordSo": "xariiqdan", "fullSentenceEn": "Where do I sign on this line?", "fullSentenceSo": "Xaggee saxiixaa xariiqdan?", "svgAsset": "svg/opt_write.svg", "soundTraps": ["TH"] },
+        { "id": "opt_e_bottom", "wordEn": "at the bottom", "wordSo": "hoosta", "fullSentenceEn": "Where do I sign at the bottom?", "fullSentenceSo": "Xaggee saxiixaa hoosta?", "svgAsset": "svg/opt_form.svg", "soundTraps": ["TH"] },
+        { "id": "opt_e_back", "wordEn": "on the back", "wordSo": "dhabarka dambe", "fullSentenceEn": "Where do I sign on the back?", "fullSentenceSo": "Xaggee saxiixaa dhabarka dambe?", "svgAsset": "svg/opt_paper.svg", "soundTraps": ["TH"] }
+      ]
+    },
+    {
+      "id": "frm_e_fee_01",
+      "packId": "pack_errands_04",
+      "templateEn": "Is there a fee for {slot}?",
+      "templateSo": "Ma jiraa khidmad {slot}?",
+      "grammarBridgeSo": "'Is there a fee for...?' waxay weydiisaa haddii lacag dheeraad ah laga jarayo adeegga.",
+      "sceneSvg": "svg/scene_errands.svg",
+      "slots": [
+        { "id": "opt_e_money", "wordEn": "sending money", "wordSo": "dirista lacagta", "fullSentenceEn": "Is there a fee for sending money?", "fullSentenceSo": "Ma jiraa khidmad dirista lacagta?", "svgAsset": "svg/opt_pay.svg", "soundTraps": ["TH"] },
+        { "id": "opt_e_delivery", "wordEn": "home delivery", "wordSo": "keenista guriga", "fullSentenceEn": "Is there a fee for home delivery?", "fullSentenceSo": "Ma jiraa khidmad keenista guriga?", "svgAsset": "svg/opt_home.svg", "soundTraps": ["V_F", "TH"] },
+        { "id": "opt_e_change", "wordEn": "changing the ticket", "wordSo": "beddelka tigidhka", "fullSentenceEn": "Is there a fee for changing the ticket?", "fullSentenceSo": "Ma jiraa khidmad beddelka tigidhka?", "svgAsset": "svg/opt_ticket.svg", "soundTraps": ["TH"] }
+      ]
+    }
+  ]
+}

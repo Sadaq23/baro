@@ -1,0 +1,10 @@
+node_modules/
+.svelte-kit/
+build/
+pipeline/.venv/
+pipeline/test_100_out/
+pipeline/output/
+android/.gradle/
+android/app/build/
+android/build/
+.DS_Store

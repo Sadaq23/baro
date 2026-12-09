@@ -1,0 +1,140 @@
+{
+  "packId": "pack_clinic_03",
+  "version": 1,
+  "level": "L1_SENTENCE",
+  "kind": "sentence_frame",
+  "titleEn": "Clinic & Pharmacy",
+  "titleSo": "Isbitaalka & Farmashiyaha",
+  "frames": [
+    {
+      "id": "frm_c_appt_01",
+      "packId": "pack_clinic_03",
+      "templateEn": "I have an appointment at {slot}.",
+      "templateSo": "Waxaan ballan leeyahay {slot}.",
+      "grammarBridgeSo": "'I have an appointment at...' waxaa lagu sheegaa saacadda ama meesha ballantaada takhtarka.",
+      "sceneSvg": "svg/scene_clinic.svg",
+      "slots": [
+        { "id": "opt_c_ten", "wordEn": "ten o'clock", "wordSo": "tobanka subaxnimo", "fullSentenceEn": "I have an appointment at ten o'clock.", "fullSentenceSo": "Waxaan ballan leeyahay tobanka subaxnimo.", "svgAsset": "svg/opt_clock.svg", "soundTraps": ["P_B"] },
+        { "id": "opt_c_twothirty", "wordEn": "two thirty", "wordSo": "labada iyo barka", "fullSentenceEn": "I have an appointment at two thirty.", "fullSentenceSo": "Waxaan ballan leeyahay labada iyo barka.", "svgAsset": "svg/opt_clock.svg", "soundTraps": ["P_B", "TH"] },
+        { "id": "opt_c_frontdesk", "wordEn": "the front desk", "wordSo": "miiska soo dhaweynta", "fullSentenceEn": "I have an appointment at the front desk.", "fullSentenceSo": "Waxaan ballan leeyahay miiska soo dhaweynta.", "svgAsset": "svg/opt_calendar.svg", "soundTraps": ["P_B", "TH"] }
+      ]
+    },
+    {
+      "id": "frm_c_started_01",
+      "packId": "pack_clinic_03",
+      "templateEn": "The pain started {slot}.",
+      "templateSo": "Xanuunku wuxuu bilaabmay {slot}.",
+      "grammarBridgeSo": "Marka takhtarku ku weydiiyo goorta xanuunku kugu dhacay, ku jawaab 'The pain started...'.",
+      "sceneSvg": "svg/scene_clinic.svg",
+      "slots": [
+        { "id": "opt_c_yesterday", "wordEn": "yesterday evening", "wordSo": "xalay fiidkii", "fullSentenceEn": "The pain started yesterday evening.", "fullSentenceSo": "Xanuunku wuxuu bilaabmay xalay fiidkii.", "svgAsset": "svg/opt_clock.svg", "soundTraps": ["P_B", "V_F", "TH"] },
+        { "id": "opt_c_threedays", "wordEn": "three days ago", "wordSo": "saddex maalmood ka hor", "fullSentenceEn": "The pain started three days ago.", "fullSentenceSo": "Xanuunku wuxuu bilaabmay saddex maalmood ka hor.", "svgAsset": "svg/opt_calendar.svg", "soundTraps": ["P_B", "TH"] },
+        { "id": "opt_c_morning", "wordEn": "this morning", "wordSo": "saaka subaxdii", "fullSentenceEn": "The pain started this morning.", "fullSentenceSo": "Xanuunku wuxuu bilaabmay saaka subaxdii.", "svgAsset": "svg/opt_clock.svg", "soundTraps": ["P_B", "TH"] }
+      ]
+    },
+    {
+      "id": "frm_c_allergy_01",
+      "packId": "pack_clinic_03",
+      "templateEn": "I am allergic to {slot}.",
+      "templateSo": "Waxaan xasaasiyad ku leeyahay {slot}.",
+      "grammarBridgeSo": "Aad bay muhiim u tahay inaad takhtarka u sheegto waxa jirkaagu diido adigoo dhahaya 'I am allergic to...'.",
+      "sceneSvg": "svg/scene_clinic.svg",
+      "slots": [
+        { "id": "opt_c_penicillin", "wordEn": "penicillin", "wordSo": "dawada penicillin", "fullSentenceEn": "I am allergic to penicillin.", "fullSentenceSo": "Waxaan xasaasiyad ku leeyahay dawada penicillin.", "svgAsset": "svg/opt_pharmacy.svg", "soundTraps": ["P_B"] },
+        { "id": "opt_c_peanuts", "wordEn": "peanuts", "wordSo": "laws-ka", "fullSentenceEn": "I am allergic to peanuts.", "fullSentenceSo": "Waxaan xasaasiyad ku leeyahay laws-ka.", "svgAsset": "svg/opt_bread.svg", "soundTraps": ["P_B"] },
+        { "id": "opt_c_dust", "wordEn": "dust", "wordSo": "boodhka", "fullSentenceEn": "I am allergic to dust.", "fullSentenceSo": "Waxaan xasaasiyad ku leeyahay boodhka.", "svgAsset": "svg/opt_fever.svg", "soundTraps": [] }
+      ]
+    },
+    {
+      "id": "frm_c_times_01",
+      "packId": "pack_clinic_03",
+      "templateEn": "How many times a day should I take {slot}?",
+      "templateSo": "Maalintii imisa jeer ayaan qaataa {slot}?",
+      "grammarBridgeSo": "'How many times a day...?' waxay weydiisaa inta jeer ee dawada la qaato maalintii.",
+      "sceneSvg": "svg/scene_clinic.svg",
+      "slots": [
+        { "id": "opt_c_meds", "wordEn": "this medicine", "wordSo": "dawadan", "fullSentenceEn": "How many times a day should I take this medicine?", "fullSentenceSo": "Maalintii imisa jeer ayaan qaataa dawadan?", "svgAsset": "svg/opt_pharmacy.svg", "soundTraps": ["TH"] },
+        { "id": "opt_c_pills", "wordEn": "these pills", "wordSo": "kiniinkan", "fullSentenceEn": "How many times a day should I take these pills?", "fullSentenceSo": "Maalintii imisa jeer ayaan qaataa kiniinkan?", "svgAsset": "svg/opt_pharmacy.svg", "soundTraps": ["P_B", "TH"] },
+        { "id": "opt_c_syrup", "wordEn": "this syrup", "wordSo": "sharoobadan", "fullSentenceEn": "How many times a day should I take this syrup?", "fullSentenceSo": "Maalintii imisa jeer ayaan qaataa sharoobadan?", "svgAsset": "svg/opt_pharmacy.svg", "soundTraps": ["P_B", "TH"] }
+      ]
+    },
+    {
+      "id": "frm_c_howtake_01",
+      "packId": "pack_clinic_03",
+      "templateEn": "Should I take this medicine {slot}?",
+      "templateSo": "Ma qaataa dawadan {slot}?",
+      "grammarBridgeSo": "'Should I...?' waxay ku habboon tahay marka aad farmashiistaha weydiinayso talo ku saabsan dawada.",
+      "sceneSvg": "svg/scene_clinic.svg",
+      "slots": [
+        { "id": "opt_c_food", "wordEn": "with food", "wordSo": "cuntada kadib", "fullSentenceEn": "Should I take this medicine with food?", "fullSentenceSo": "Ma qaataa dawadan cuntada kadib?", "svgAsset": "svg/opt_bread.svg", "soundTraps": ["TH"] },
+        { "id": "opt_c_sleep", "wordEn": "before sleep", "wordSo": "hurdada ka hor", "fullSentenceEn": "Should I take this medicine before sleep?", "fullSentenceSo": "Ma qaataa dawadan hurdada ka hor?", "svgAsset": "svg/opt_clock.svg", "soundTraps": ["P_B", "TH"] },
+        { "id": "opt_c_wakeup", "wordEn": "in the morning", "wordSo": "subaxdii", "fullSentenceEn": "Should I take this medicine in the morning?", "fullSentenceSo": "Ma qaataa dawadan subaxdii?", "svgAsset": "svg/opt_clock.svg", "soundTraps": ["TH"] }
+      ]
+    },
+    {
+      "id": "frm_c_refill_01",
+      "packId": "pack_clinic_03",
+      "templateEn": "Could you refill {slot}?",
+      "templateSo": "Fadlan ma ii cusbooneysiin kartaa {slot}?",
+      "grammarBridgeSo": "Erayga 'refill' waxaa loo isticmaalaa marka dawadaadu dhammaato oo aad mid cusub dalbanayso.",
+      "sceneSvg": "svg/scene_clinic.svg",
+      "slots": [
+        { "id": "opt_c_rx", "wordEn": "my prescription", "wordSo": "warqadda dawadayda", "fullSentenceEn": "Could you refill my prescription?", "fullSentenceSo": "Fadlan ma ii cusbooneysiin kartaa warqadda dawadayda?", "svgAsset": "svg/opt_paper.svg", "soundTraps": ["P_B"] },
+        { "id": "opt_c_inhaler", "wordEn": "my inhaler", "wordSo": "qalabka neefta", "fullSentenceEn": "Could you refill my inhaler?", "fullSentenceSo": "Fadlan ma ii cusbooneysiin kartaa qalabka neefta?", "svgAsset": "svg/opt_pharmacy.svg", "soundTraps": [] },
+        { "id": "opt_c_painmed", "wordEn": "my pain medicine", "wordSo": "dawada xanuunka", "fullSentenceEn": "Could you refill my pain medicine?", "fullSentenceSo": "Fadlan ma ii cusbooneysiin kartaa dawada xanuunka?", "svgAsset": "svg/opt_pharmacy.svg", "soundTraps": ["P_B"] }
+      ]
+    },
+    {
+      "id": "frm_c_note_01",
+      "packId": "pack_clinic_03",
+      "templateEn": "I need a doctor's note for {slot}.",
+      "templateSo": "Waxaan u baahanahay warqad takhtar oo loogu talagalay {slot}.",
+      "grammarBridgeSo": "'Doctor's note' waa warqadda caddaynta ah ee uu takhtarku ku siiyo si aad shaqada ama iskoolka u geyso.",
+      "sceneSvg": "svg/scene_clinic.svg",
+      "slots": [
+        { "id": "opt_c_employer", "wordEn": "my employer", "wordSo": "loo-shaqeeyahayga", "fullSentenceEn": "I need a doctor's note for my employer.", "fullSentenceSo": "Waxaan u baahanahay warqad takhtar oo loogu talagalay loo-shaqeeyahayga.", "svgAsset": "svg/opt_work.svg", "soundTraps": ["P_B"] },
+        { "id": "opt_c_school", "wordEn": "my school", "wordSo": "iskoolkayga", "fullSentenceEn": "I need a doctor's note for my school.", "fullSentenceSo": "Waxaan u baahanahay warqad takhtar oo loogu talagalay iskoolkayga.", "svgAsset": "svg/opt_form.svg", "soundTraps": [] },
+        { "id": "opt_c_insurance", "wordEn": "my insurance", "wordSo": "caymiskayga", "fullSentenceEn": "I need a doctor's note for my insurance.", "fullSentenceSo": "Waxaan u baahanahay warqad takhtar oo loogu talagalay caymiskayga.", "svgAsset": "svg/opt_paper.svg", "soundTraps": [] }
+      ]
+    },
+    {
+      "id": "frm_c_bring_01",
+      "packId": "pack_clinic_03",
+      "templateEn": "Can I bring {slot} with me?",
+      "templateSo": "Ma soo kaxaysan karaa {slot}?",
+      "grammarBridgeSo": "Haddii aad rabto inuu qof ku raaco ama turjubaan kuu yimaado, isticmaal 'Can I bring... with me?'.",
+      "sceneSvg": "svg/scene_clinic.svg",
+      "slots": [
+        { "id": "opt_c_child", "wordEn": "my child", "wordSo": "ilmahayga", "fullSentenceEn": "Can I bring my child with me?", "fullSentenceSo": "Ma soo kaxaysan karaa ilmahayga?", "svgAsset": "svg/opt_chat.svg", "soundTraps": ["TH"] },
+        { "id": "opt_c_translator", "wordEn": "a translator", "wordSo": "turjubaan", "fullSentenceEn": "Can I bring a translator with me?", "fullSentenceSo": "Ma soo kaxaysan karaa turjubaan?", "svgAsset": "svg/opt_chat.svg", "soundTraps": ["TH"] },
+        { "id": "opt_c_id", "wordEn": "my ID card", "wordSo": "aqoonsigayga", "fullSentenceEn": "Can I bring my ID card with me?", "fullSentenceSo": "Ma soo kaxaysan karaa aqoonsigayga?", "svgAsset": "svg/opt_form.svg", "soundTraps": ["TH"] }
+      ]
+    },
+    {
+      "id": "frm_c_where_01",
+      "packId": "pack_clinic_03",
+      "templateEn": "Where do I go for {slot}?",
+      "templateSo": "Xaggee u aadaa {slot}?",
+      "grammarBridgeSo": "'Where do I go for...?' waxay kuu fududaynaysaa inaad hesho qolka baaritaanka ama farmashiyaha.",
+      "sceneSvg": "svg/scene_clinic.svg",
+      "slots": [
+        { "id": "opt_c_blood", "wordEn": "the blood test", "wordSo": "baaritaanka dhiigga", "fullSentenceEn": "Where do I go for the blood test?", "fullSentenceSo": "Xaggee u aadaa baaritaanka dhiigga?", "svgAsset": "svg/opt_pin.svg", "soundTraps": ["TH"] },
+        { "id": "opt_c_xray", "wordEn": "the X-ray", "wordSo": "raajada", "fullSentenceEn": "Where do I go for the X-ray?", "fullSentenceSo": "Xaggee u aadaa raajada?", "svgAsset": "svg/opt_pin.svg", "soundTraps": ["TH"] },
+        { "id": "opt_c_pharm", "wordEn": "the pharmacy", "wordSo": "farmashiyaha", "fullSentenceEn": "Where do I go for the pharmacy?", "fullSentenceSo": "Xaggee u aadaa farmashiyaha?", "svgAsset": "svg/opt_pharmacy.svg", "soundTraps": ["P_B", "TH"] }
+      ]
+    },
+    {
+      "id": "frm_c_better_01",
+      "packId": "pack_clinic_03",
+      "templateEn": "I feel {slot} today.",
+      "templateSo": "Maanta waxaan dareemayaa {slot}.",
+      "grammarBridgeSo": "'I feel...' waxaa lagu sheegaa dareenka jirkaaga — caafimaad wanaagsan ama daal.",
+      "sceneSvg": "svg/scene_clinic.svg",
+      "slots": [
+        { "id": "opt_c_muchbetter", "wordEn": "much better", "wordSo": "fiicnaan badan", "fullSentenceEn": "I feel much better today.", "fullSentenceSo": "Maanta waxaan dareemayaa fiicnaan badan.", "svgAsset": "svg/opt_chat.svg", "soundTraps": [] },
+        { "id": "opt_c_dizzy", "wordEn": "a little dizzy", "wordSo": "dawakh yar", "fullSentenceEn": "I feel a little dizzy today.", "fullSentenceSo": "Maanta waxaan dareemayaa dawakh yar.", "svgAsset": "svg/opt_headache.svg", "soundTraps": [] },
+        { "id": "opt_c_tired", "wordEn": "very tired", "wordSo": "daal badan", "fullSentenceEn": "I feel very tired today.", "fullSentenceSo": "Maanta waxaan dareemayaa daal badan.", "svgAsset": "svg/opt_slow.svg", "soundTraps": ["V_F"] }
+      ]
+    }
+  ]
+}

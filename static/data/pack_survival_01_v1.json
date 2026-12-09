@@ -1,0 +1,155 @@
+{
+  "packId": "pack_survival_01",
+  "version": 1,
+  "titleEn": "Daily Survival",
+  "titleSo": "Nolol Maalmeedka",
+  "frames": [
+    {
+      "id": "frm_help_01",
+      "packId": "pack_survival_01",
+      "templateEn": "Could you help me with {slot}?",
+      "templateSo": "Ma iga caawin kartaa {slot}?",
+      "grammarBridgeSo": "Af-Ingiriisiga 'Could you...' waxaa loo isticmaalaa codsi edeb leh. Erayga 'with' wuxuu xiraa waxa aad caawimaadda uga baahan tahay.",
+      "sceneSvg": "svg/scene_daily.svg",
+      "slots": [
+        {
+          "id": "opt_this_form",
+          "wordEn": "this form",
+          "wordSo": "foomkan",
+          "fullSentenceEn": "Could you help me with this form?",
+          "fullSentenceSo": "Ma iga caawin kartaa foomkan?",
+          "svgAsset": "svg/opt_form.svg",
+          "audioEnHash": "9fcccccfc106.mp3",
+          "audioSoHash": "f2b32b85d48a.mp3",
+          "soundTraps": [
+            "TH"
+          ]
+        },
+        {
+          "id": "opt_paperwork",
+          "wordEn": "my paperwork",
+          "wordSo": "warqadahayga",
+          "fullSentenceEn": "Could you help me with my paperwork?",
+          "fullSentenceSo": "Ma iga caawin kartaa warqadahayga?",
+          "svgAsset": "svg/opt_paper.svg",
+          "audioEnHash": "2bdb56b6d6be.mp3",
+          "audioSoHash": "0e009192e093.mp3",
+          "soundTraps": [
+            "P_B"
+          ]
+        },
+        {
+          "id": "opt_payment",
+          "wordEn": "the payment",
+          "wordSo": "bixinta lacagta",
+          "fullSentenceEn": "Could you help me with the payment?",
+          "fullSentenceSo": "Ma iga caawin kartaa bixinta lacagta?",
+          "svgAsset": "svg/opt_pay.svg",
+          "audioEnHash": "2d00a5e28c1b.mp3",
+          "audioSoHash": "128300477831.mp3",
+          "soundTraps": [
+            "P_B",
+            "TH"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frm_looking_01",
+      "packId": "pack_survival_01",
+      "templateEn": "I am looking for {slot}.",
+      "templateSo": "Waxaan raadinayaa {slot}.",
+      "grammarBridgeSo": "'I am looking for...' micnaheedu waa 'Waxaan raadinayaa...'. Ha kala reebin 'looking' iyo 'for' marka aad meel ama shay raadinayso.",
+      "sceneSvg": "svg/scene_daily.svg",
+      "slots": [
+        {
+          "id": "opt_part_time_job",
+          "wordEn": "a part-time job",
+          "wordSo": "shaqo waqti-dhiman ah",
+          "fullSentenceEn": "I am looking for a part-time job.",
+          "fullSentenceSo": "Waxaan raadinayaa shaqo waqti-dhiman ah.",
+          "svgAsset": "svg/opt_work.svg",
+          "audioEnHash": "79b94d884dd1.mp3",
+          "audioSoHash": "073378422306.mp3",
+          "soundTraps": [
+            "P_B"
+          ]
+        },
+        {
+          "id": "opt_bus_stop",
+          "wordEn": "the bus stop",
+          "wordSo": "meesha baska laga raaco",
+          "fullSentenceEn": "I am looking for the bus stop.",
+          "fullSentenceSo": "Waxaan raadinayaa meesha baska laga raaco.",
+          "svgAsset": "svg/opt_bus.svg",
+          "audioEnHash": "8e66dae8d213.mp3",
+          "audioSoHash": "b3c09c6afb81.mp3",
+          "soundTraps": [
+            "P_B",
+            "TH"
+          ]
+        },
+        {
+          "id": "opt_pharmacy",
+          "wordEn": "a nearby pharmacy",
+          "wordSo": "farmashiye u dhow",
+          "fullSentenceEn": "I am looking for a nearby pharmacy.",
+          "fullSentenceSo": "Waxaan raadinayaa farmashiye u dhow.",
+          "svgAsset": "svg/opt_pharmacy.svg",
+          "audioEnHash": "bf75afa937e1.mp3",
+          "audioSoHash": "55b1dbcd74a9.mp3",
+          "soundTraps": [
+            "P_B"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frm_clinic_01",
+      "packId": "pack_survival_01",
+      "templateEn": "I need to see a doctor because I have {slot}.",
+      "templateSo": "Waxaan u baahanahay inaan arko takhtar maxaa yeelay waxaan qabaa {slot}.",
+      "grammarBridgeSo": "Marka aad isbitaalka joogto, 'I have...' waxaa loo isticmaalaa xanuunka aad dareemayso, sida 'I have a fever'.",
+      "sceneSvg": "svg/scene_daily.svg",
+      "slots": [
+        {
+          "id": "opt_fever",
+          "wordEn": "a high fever",
+          "wordSo": "qandho daran",
+          "fullSentenceEn": "I need to see a doctor because I have a high fever.",
+          "fullSentenceSo": "Waxaan u baahanahay inaan arko takhtar maxaa yeelay waxaan qabaa qandho daran.",
+          "svgAsset": "svg/opt_fever.svg",
+          "audioEnHash": "5d7db755a269.mp3",
+          "audioSoHash": "7c63aa43c323.mp3",
+          "soundTraps": [
+            "V_F"
+          ]
+        },
+        {
+          "id": "opt_headache",
+          "wordEn": "a bad headache",
+          "wordSo": "madax-xanuun daran",
+          "fullSentenceEn": "I need to see a doctor because I have a bad headache.",
+          "fullSentenceSo": "Waxaan u baahanahay inaan arko takhtar maxaa yeelay waxaan qabaa madax-xanuun daran.",
+          "svgAsset": "svg/opt_headache.svg",
+          "audioEnHash": "cfeb9e2690aa.mp3",
+          "audioSoHash": "4e6c78c1f3ff.mp3",
+          "soundTraps": []
+        },
+        {
+          "id": "opt_appointment",
+          "wordEn": "an appointment today",
+          "wordSo": "ballan maanta ah",
+          "fullSentenceEn": "I need to see a doctor because I have an appointment today.",
+          "fullSentenceSo": "Waxaan u baahanahay inaan arko takhtar maxaa yeelay waxaan qabaa ballan maanta ah.",
+          "svgAsset": "svg/opt_calendar.svg",
+          "audioEnHash": "7d6b13dc5e68.mp3",
+          "audioSoHash": "2c9030da42bd.mp3",
+          "soundTraps": [
+            "P_B"
+          ]
+        }
+      ]
+    }
+  ]
+}

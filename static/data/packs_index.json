@@ -1,0 +1,52 @@
+{
+  "pack_survival_01": {
+    "packId": "pack_survival_01",
+    "version": 3,
+    "level": "L1_SENTENCE",
+    "kind": "sentence_frame",
+    "file": "pack_survival_01_v3.json",
+    "titleEn": "Daily Survival",
+    "titleSo": "Nolol Maalmeedka",
+    "sizeKb": 145
+  },
+  "pack_work_02": {
+    "packId": "pack_work_02",
+    "version": 1,
+    "level": "L1_SENTENCE",
+    "kind": "sentence_frame",
+    "file": "pack_work_02_v1.json",
+    "titleEn": "Work & Job Hunting",
+    "titleSo": "Shaqada & Wareysiga",
+    "sizeKb": 145
+  },
+  "pack_errands_04": {
+    "packId": "pack_errands_04",
+    "version": 1,
+    "level": "L1_SENTENCE",
+    "kind": "sentence_frame",
+    "file": "pack_errands_04_v1.json",
+    "titleEn": "Shopping, Bus & Home",
+    "titleSo": "Dukaanka, Baska & Guriga",
+    "sizeKb": 132
+  },
+  "pack_social_05": {
+    "packId": "pack_social_05",
+    "version": 1,
+    "level": "L1_SENTENCE",
+    "kind": "sentence_frame",
+    "file": "pack_social_05_v1.json",
+    "titleEn": "Phone, School & Confidence",
+    "titleSo": "Taleefanka, Iskoolka & Kalsoonida",
+    "sizeKb": 152
+  },
+  "pack_roleplay_06": {
+    "packId": "pack_roleplay_06",
+    "version": 1,
+    "level": "L2_ROLEPLAY",
+    "kind": "dialogue",
+    "file": "pack_roleplay_06_v1.json",
+    "titleEn": "Real-Life Conversations",
+    "titleSo": "Sheekooyin Dhab ah",
+    "sizeKb": 352
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "packId": "pack_roleplay_06",
+  "version": 1,
+  "level": "L2_ROLEPLAY",
+  "kind": "dialogue",
+  "titleEn": "Real-Life Conversations",
+  "titleSo": "Sheekooyin Dhab ah",
+  "dialogues": [
+    {
+      "id": "dlg_clinic_01",
+      "packId": "pack_roleplay_06",
+      "titleEn": "At the Clinic Desk",
+      "titleSo": "Miiska Isbitaalka",
+      "partnerName": "Nurse Sarah",
+      "avatarSvg": "svg/avatar_nurse.svg",
+      "sceneSvg": "svg/scene_clinic.svg",
+      "turns": [
+        {
+          "id": "trn_c1",
+          "partnerEn": "Good morning! How can I help you today?",
+          "partnerSo": "Subax wanaagsan! Sidee baan kuu caawin karaa maanta?",
+          "options": [
+            { "id": "dopt_c1a", "textEn": "Hi, I have an appointment at ten o'clock.", "textSo": "Hallow, waxaan ballan leeyahay tobanka subaxnimo.", "soundTraps": ["P_B"] },
+            { "id": "dopt_c1b", "textEn": "Hi, I need to see a doctor because I have a fever.", "textSo": "Hallow, waxaan u baahanahay takhtar maxaa yeelay qandho ayaan qabaa.", "soundTraps": ["V_F"] }
+          ]
+        },
+        {
+          "id": "trn_c2",
+          "partnerEn": "Okay, no problem. Could you fill out this form please?",
+          "partnerSo": "Waayahay, dhib malaha. Fadlan foomkan buuxi.",
+          "options": [
+            { "id": "dopt_c2a", "textEn": "Yes, of course. Where do I sign at the bottom?", "textSo": "Haa, dabcan. Xaggee ka saxiixaa hoosta?", "soundTraps": ["V_F", "TH"] },
+            { "id": "dopt_c2b", "textEn": "Excuse me, could you help me with this form?", "textSo": "Raalli ahow, ma iga caawin kartaa foomkan?", "soundTraps": ["P_B", "TH"] }
+          ]
+        },
+        {
+          "id": "trn_c3",
+          "partnerEn": "Sure! Do you need an interpreter or are you okay?",
+          "partnerSo": "Haa! Ma u baahan tahay turjubaan mise waad fiican tahay?",
+          "options": [
+            { "id": "dopt_c3a", "textEn": "I am still learning English, so please speak slowly.", "textSo": "Wali waxaan baranayaa Ingiriisiga, marka fadlan tartiib u hadal.", "soundTraps": ["P_B"] },
+            { "id": "dopt_c3b", "textEn": "Yes, can I have a Somali interpreter please?", "textSo": "Haa, ma heli karaa turjubaan Soomaali ah fadlan?", "soundTraps": ["P_B"] }
+          ]
+        }
+      ],
+      "closingEn": "Thank you! Please have a seat, the doctor will call you soon.",
+      "closingSo": "Mahadsanid! Fadlan fadhiiso, takhtarka ayaa dhowaan kuu yeeri doona."
+    },
+    {
+      "id": "dlg_work_01",
+      "packId": "pack_roleplay_06",
+      "titleEn": "Talking to a Manager",
+      "titleSo": "Wareysiga Shaqada",
+      "partnerName": "Manager David",
+      "avatarSvg": "svg/avatar_manager.svg",
+      "sceneSvg": "svg/scene_work.svg",
+      "turns": [
+        {
+          "id": "trn_w1",
+          "partnerEn": "Hello! Thanks for coming in. Which job are you interested in?",
+          "partnerSo": "Hallow! Waad ku mahadsan tahay imaanshahaaga. Shaqadee ayaad danaynaysaa?",
+          "options": [
+            { "id": "dopt_w1a", "textEn": "I would like to apply for the warehouse job.", "textSo": "Waxaan rabaa inaan codsado shaqada bakhaarka.", "soundTraps": ["TH"] },
+            { "id": "dopt_w1b", "textEn": "I would like to apply for the cleaner position.", "textSo": "Waxaan rabaa inaan codsado shaqada nadaafadda.", "soundTraps": ["P_B", "TH"] }
+          ]
+        },
+        {
+          "id": "trn_w2",
+          "partnerEn": "Great. Have you done this kind of work before?",
+          "partnerSo": "Wanaagsan. Hore ma u soo qabatay shaqadan oo kale?",
+          "options": [
+            { "id": "dopt_w2a", "textEn": "Yes, I have experience in delivery driving.", "textSo": "Haa, waxaan khibrad u leeyahay gaarsiinta alaabta.", "soundTraps": ["V_F"] },
+            { "id": "dopt_w2b", "textEn": "No, this is new for me, but I learn very fast.", "textSo": "Maya, tani way igu cusub tahay, laakiin dhaqso ayaan u bartaa.", "soundTraps": ["V_F", "TH"] }
+          ]
+        },
+        {
+          "id": "trn_w3",
+          "partnerEn": "What days are you available to work?",
+          "partnerSo": "Maalmahee ayaad diyaar u tahay inaad shaqeyso?",
+          "options": [
+            { "id": "dopt_w3a", "textEn": "I am available to work in the morning and on weekends.", "textSo": "Waxaan diyaar u ahay subaxdii iyo dhammaadka toddobaadka.", "soundTraps": ["V_F", "TH"] },
+            { "id": "dopt_w3b", "textEn": "I am available to work full-time every day.", "textSo": "Waxaan diyaar u ahay inaan shaqeeyo waqti buuxa maalin walba.", "soundTraps": ["V_F"] }
+          ]
+        }
+      ],
+      "closingEn": "Perfect! We will call you tomorrow morning with our decision.",
+      "closingSo": "Aad u wanaagsan! Berri subax ayaan kugu soo wici doonnaa go'aankeenna."
+    },
+    {
+      "id": "dlg_bus_01",
+      "packId": "pack_roleplay_06",
+      "titleEn": "Taking the Bus",
+      "titleSo": "Raacista Baska",
+      "partnerName": "Driver Sam",
+      "avatarSvg": "svg/avatar_driver.svg",
+      "sceneSvg": "svg/scene_errands.svg",
+      "turns": [
+        {
+          "id": "trn_b1",
+          "partnerEn": "Good afternoon! Where are you heading today?",
+          "partnerSo": "Galab wanaagsan! Xaggee ku socotaa maanta?",
+          "options": [
+            { "id": "dopt_b1a", "textEn": "Does this bus go to the city center?", "textSo": "Baskani ma aadaa bartamaha magaalada?", "soundTraps": ["TH"] },
+            { "id": "dopt_b1b", "textEn": "Does this bus go to the main hospital?", "textSo": "Baskani ma aadaa isbitaalka weyn?", "soundTraps": ["P_B", "TH"] }
+          ]
+        },
+        {
+          "id": "trn_b2",
+          "partnerEn": "Yes it does! The ticket is two dollars.",
+          "partnerSo": "Haa wuu aadaa! Tigidhku waa laba doollar.",
+          "options": [
+            { "id": "dopt_b2a", "textEn": "Can I pay by card or mobile money?", "textSo": "Ma ku bixin karaa kaar ama lacagta mobilka?", "soundTraps": ["P_B"] },
+            { "id": "dopt_b2b", "textEn": "Here is cash. Can I get a ticket please?", "textSo": "Waa kan kaashku. Ma heli karaa tigidh fadlan?", "soundTraps": ["P_B"] }
+          ]
+        },
+        {
+          "id": "trn_b3",
+          "partnerEn": "No problem, just take a seat.",
+          "partnerSo": "Dhib malaha, fadlan fadhiiso.",
+          "options": [
+            { "id": "dopt_b3a", "textEn": "Thank you. Please tell me when we reach the stop.", "textSo": "Mahadsanid. Fadlan ii sheeg marka aan gaarno joogsiga.", "soundTraps": ["P_B", "TH"] },
+            { "id": "dopt_b3b", "textEn": "Thank you so much for your help!", "textSo": "Aad baad ugu mahadsan tahay caawintaada!", "soundTraps": ["P_B", "TH"] }
+          ]
+        }
+      ],
+      "closingEn": "You bet! I will call out the stop for you.",
+      "closingSo": "Waayahay! Waan kuu dhawaaqi doonaa marka la gaaro joogsiga."
+    },
+    {
+      "id": "dlg_phone_01",
+      "packId": "pack_roleplay_06",
+      "titleEn": "Phone Call About Home Repair",
+      "titleSo": "Wicitaanka Hagaajinta Guriga",
+      "partnerName": "Office Rep",
+      "avatarSvg": "svg/avatar_caller.svg",
+      "sceneSvg": "svg/scene_social.svg",
+      "turns": [
+        {
+          "id": "trn_p1",
+          "partnerEn": "Hello, Property Management speaking. How can I help?",
+          "partnerSo": "Hallow, waa xafiiska guriyeynta. Sidee baan kuu caawin karaa?",
+          "options": [
+            { "id": "dopt_p1a", "textEn": "Hello, something is broken in the kitchen sink.", "textSo": "Hallow, wax baa ka jabay weel-dhaqaha jikada.", "soundTraps": ["TH"] },
+            { "id": "dopt_p1b", "textEn": "Hello, I am calling about the front door lock.", "textSo": "Hallow, waxaan ka soo wacayaa qufulka albaabka hore.", "soundTraps": ["TH"] }
+          ]
+        },
+        {
+          "id": "trn_p2",
+          "partnerEn": "I can send our technician tomorrow between nine and twelve.",
+          "partnerSo": "Waxaan soo diri karaa farsamayaqaanka berri inta u dhaxaysa sagaalka iyo laba iyo tobanka.",
+          "options": [
+            { "id": "dopt_p2a", "textEn": "Excuse me, could you please repeat that slowly?", "textSo": "Raalli ahow, fadlan ma iigu celin kartaa si tartiib ah?", "soundTraps": ["P_B", "TH"] },
+            { "id": "dopt_p2b", "textEn": "Could you send the message to my phone number?", "textSo": "Ma u soo diri kartaa fariinta lambarkayga taleefanka?", "soundTraps": ["TH"] }
+          ]
+        },
+        {
+          "id": "trn_p3",
+          "partnerEn": "Sure! Tomorrow morning at ten o'clock. Is that okay?",
+          "partnerSo": "Haa! Berri subax tobanka saac. Ma kuu fiican tahay?",
+          "options": [
+            { "id": "dopt_p3a", "textEn": "Yes, ten o'clock is good. Thank you for your patience.", "textSo": "Haa, tobanka way fiican tahay. Waad ku mahadsan tahay dulqaadkaaga.", "soundTraps": ["P_B", "TH"] },
+            { "id": "dopt_p3b", "textEn": "Hold on one second, let me check my calendar.", "textSo": "I sug hal ilbiriqsi, aan hubiyo jadwalkayga.", "soundTraps": [] }
+          ]
+        }
+      ],
+      "closingEn": "All set! Have a wonderful day.",
+      "closingSo": "Waa diyaar! Maalin wanaagsan ku qaado."
+    },
+    {
+      "id": "dlg_shop_01",
+      "packId": "pack_roleplay_06",
+      "titleEn": "At the Pharmacy",
+      "titleSo": "Farmashiyaha Dhexdiisa",
+      "partnerName": "Pharmacist",
+      "avatarSvg": "svg/avatar_nurse.svg",
+      "sceneSvg": "svg/scene_clinic.svg",
+      "turns": [
+        {
+          "id": "trn_s1",
+          "partnerEn": "Hi there! Are you picking up a prescription today?",
+          "partnerSo": "Hallow! Maanta ma dawadii laguu qoray ayaad qaadanaysaa?",
+          "options": [
+            { "id": "dopt_s1a", "textEn": "Yes, could you refill my pain medicine please?", "textSo": "Haa, fadlan ma ii cusbooneysiin kartaa dawada xanuunka?", "soundTraps": ["P_B"] },
+            { "id": "dopt_s1b", "textEn": "No, I am looking for medicine for a bad headache.", "textSo": "Maya, waxaan raadinayaa daawo madax-xanuun daran ah.", "soundTraps": [] }
+          ]
+        },
+        {
+          "id": "trn_s2",
+          "partnerEn": "Here you go. Take two pills every eight hours.",
+          "partnerSo": "Waa tan. Qaado laba kiniin siddeeddii saacadoodba mar.",
+          "options": [
+            { "id": "dopt_s2a", "textEn": "Should I take this medicine with food?", "textSo": "Ma qaataa dawadan cuntada kadib?", "soundTraps": ["TH"] },
+            { "id": "dopt_s2b", "textEn": "Excuse me, could you write it down for me?", "textSo": "Raalli ahow, fadlan ma ii qori kartaa?", "soundTraps": ["P_B"] }
+          ]
+        },
+        {
+          "id": "trn_s3",
+          "partnerEn": "Yes, always take it with food. Anything else?",
+          "partnerSo": "Haa, mar walba cuntada ku qaado. Wax kale ma jiraan?",
+          "options": [
+            { "id": "dopt_s3a", "textEn": "How much does this medicine cost?", "textSo": "Meeqa ayay joogtaa dawadani?", "soundTraps": ["TH"] },
+            { "id": "dopt_s3b", "textEn": "Can I get a receipt for this purchase please?", "textSo": "Ma heli karaa rasiidka alaabtan fadlan?", "soundTraps": ["P_B", "TH"] }
+          ]
+        }
+      ],
+      "closingEn": "You are all set! Hope you feel much better soon.",
+      "closingSo": "Waa diyaar! Waxaan rajeynayaa inaad dhaqso u bogsato."
+    }
+  ]
+}

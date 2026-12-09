@@ -1,0 +1,140 @@
+{
+  "packId": "pack_work_02",
+  "version": 1,
+  "level": "L1_SENTENCE",
+  "kind": "sentence_frame",
+  "titleEn": "Work & Job Hunting",
+  "titleSo": "Shaqada & Wareysiga",
+  "frames": [
+    {
+      "id": "frm_w_apply_01",
+      "packId": "pack_work_02",
+      "templateEn": "I would like to apply for {slot}.",
+      "templateSo": "Waxaan rabaa inaan codsado {slot}.",
+      "grammarBridgeSo": "'I would like to apply for...' waa hab xirfad leh oo aad shaqo ku codsato (Waxaan rabaa inaan codsado...).",
+      "sceneSvg": "svg/scene_work.svg",
+      "slots": [
+        { "id": "opt_w_cleaner", "wordEn": "the cleaner position", "wordSo": "shaqada nadaafadda", "fullSentenceEn": "I would like to apply for the cleaner position.", "fullSentenceSo": "Waxaan rabaa inaan codsado shaqada nadaafadda.", "svgAsset": "svg/opt_work.svg", "soundTraps": ["P_B", "TH"] },
+        { "id": "opt_w_warehouse", "wordEn": "the warehouse job", "wordSo": "shaqada bakhaarka", "fullSentenceEn": "I would like to apply for the warehouse job.", "fullSentenceSo": "Waxaan rabaa inaan codsado shaqada bakhaarka.", "svgAsset": "svg/opt_work.svg", "soundTraps": ["TH"] },
+        { "id": "opt_w_driver", "wordEn": "the delivery driver role", "wordSo": "shaqada darawalka", "fullSentenceEn": "I would like to apply for the delivery driver role.", "fullSentenceSo": "Waxaan rabaa inaan codsado shaqada darawalka.", "svgAsset": "svg/opt_bus.svg", "soundTraps": ["V_F", "TH"] }
+      ]
+    },
+    {
+      "id": "frm_w_exp_01",
+      "packId": "pack_work_02",
+      "templateEn": "I have experience in {slot}.",
+      "templateSo": "Waxaan khibrad u leeyahay {slot}.",
+      "grammarBridgeSo": "Marka aad wareysi ku jirto, 'I have experience in...' waxay sheegtaa shaqooyinkii aad hore u soo qabatay.",
+      "sceneSvg": "svg/scene_work.svg",
+      "slots": [
+        { "id": "opt_w_customer", "wordEn": "customer service", "wordSo": "adeegga macaamiisha", "fullSentenceEn": "I have experience in customer service.", "fullSentenceSo": "Waxaan khibrad u leeyahay adeegga macaamiisha.", "svgAsset": "svg/opt_chat.svg", "soundTraps": ["V_F"] },
+        { "id": "opt_w_driving", "wordEn": "delivery driving", "wordSo": "gaarsiinta alaabta", "fullSentenceEn": "I have experience in delivery driving.", "fullSentenceSo": "Waxaan khibrad u leeyahay gaarsiinta alaabta.", "svgAsset": "svg/opt_bus.svg", "soundTraps": ["V_F"] },
+        { "id": "opt_w_kitchen", "wordEn": "kitchen work", "wordSo": "shaqada jikada", "fullSentenceEn": "I have experience in kitchen work.", "fullSentenceSo": "Waxaan khibrad u leeyahay shaqada jikada.", "svgAsset": "svg/opt_work.svg", "soundTraps": [] }
+      ]
+    },
+    {
+      "id": "frm_w_avail_01",
+      "packId": "pack_work_02",
+      "templateEn": "I am available to work {slot}.",
+      "templateSo": "Waxaan diyaar u ahay inaan shaqeeyo {slot}.",
+      "grammarBridgeSo": "'I am available...' micnaheedu waa 'Waan firaaqo ahay / diyaar baan u ahay'. Aad bay u muhiim tahay xilliga wareysiga.",
+      "sceneSvg": "svg/scene_work.svg",
+      "slots": [
+        { "id": "opt_w_morning", "wordEn": "in the morning", "wordSo": "subaxdii", "fullSentenceEn": "I am available to work in the morning.", "fullSentenceSo": "Waxaan diyaar u ahay inaan shaqeeyo subaxdii.", "svgAsset": "svg/opt_clock.svg", "soundTraps": ["V_F", "TH"] },
+        { "id": "opt_w_weekends", "wordEn": "on weekends", "wordSo": "dhammaadka toddobaadka", "fullSentenceEn": "I am available to work on weekends.", "fullSentenceSo": "Waxaan diyaar u ahay inaan shaqeeyo dhammaadka toddobaadka.", "svgAsset": "svg/opt_calendar.svg", "soundTraps": ["V_F"] },
+        { "id": "opt_w_fulltime", "wordEn": "full-time", "wordSo": "waqti buuxa", "fullSentenceEn": "I am available to work full-time.", "fullSentenceSo": "Waxaan diyaar u ahay inaan shaqeeyo waqti buuxa.", "svgAsset": "svg/opt_work.svg", "soundTraps": ["V_F"] }
+      ]
+    },
+    {
+      "id": "frm_w_shift_01",
+      "packId": "pack_work_02",
+      "templateEn": "What time does my shift {slot}?",
+      "templateSo": "Saacaddee ayuu {slot} shaqadaydu?",
+      "grammarBridgeSo": "Erayga 'shift' wuxuu la micno yahay waqtiga shaqadaada. 'Does my shift start...?' waxay weydiisaa goorta aad bilaabayso.",
+      "sceneSvg": "svg/scene_work.svg",
+      "slots": [
+        { "id": "opt_w_start", "wordEn": "start today", "wordSo": "bilaabmaa maanta", "fullSentenceEn": "What time does my shift start today?", "fullSentenceSo": "Saacaddee ayuu bilaabmaa shaqadaydu maanta?", "svgAsset": "svg/opt_clock.svg", "soundTraps": [] },
+        { "id": "opt_w_finish", "wordEn": "finish tomorrow", "wordSo": "dhammaadaa berri", "fullSentenceEn": "What time does my shift finish tomorrow?", "fullSentenceSo": "Saacaddee ayuu dhammaadaa shaqadaydu berri?", "svgAsset": "svg/opt_clock.svg", "soundTraps": [] },
+        { "id": "opt_w_break", "wordEn": "have a break", "wordSo": "leeyahay nasasho", "fullSentenceEn": "What time does my shift have a break?", "fullSentenceSo": "Saacaddee ayuu leeyahay nasasho shaqadaydu?", "svgAsset": "svg/opt_slow.svg", "soundTraps": ["V_F"] }
+      ]
+    },
+    {
+      "id": "frm_w_show_01",
+      "packId": "pack_work_02",
+      "templateEn": "Could you show me how to {slot}?",
+      "templateSo": "Ma i tusi kartaa sida loo {slot}?",
+      "grammarBridgeSo": "Ha iska dhigin inaad wax walba taqaan — 'Could you show me how to...?' waa su'aal wanaagsan oo shaqada ku caawinaysa.",
+      "sceneSvg": "svg/scene_work.svg",
+      "slots": [
+        { "id": "opt_w_machine", "wordEn": "use this machine", "wordSo": "isticmaalo mishiinkan", "fullSentenceEn": "Could you show me how to use this machine?", "fullSentenceSo": "Ma i tusi kartaa sida loo isticmaalo mishiinkan?", "svgAsset": "svg/opt_work.svg", "soundTraps": ["TH"] },
+        { "id": "opt_w_clockin", "wordEn": "clock in", "wordSo": "qoro saacadda soo galitaanka", "fullSentenceEn": "Could you show me how to clock in?", "fullSentenceSo": "Ma i tusi kartaa sida loo qoro saacadda soo galitaanka?", "svgAsset": "svg/opt_clock.svg", "soundTraps": [] },
+        { "id": "opt_w_fillform", "wordEn": "fill out this form", "wordSo": "buuxiyo foomkan", "fullSentenceEn": "Could you show me how to fill out this form?", "fullSentenceSo": "Ma i tusi kartaa sida loo buuxiyo foomkan?", "svgAsset": "svg/opt_form.svg", "soundTraps": ["TH"] }
+      ]
+    },
+    {
+      "id": "frm_w_sick_01",
+      "packId": "pack_work_02",
+      "templateEn": "I cannot come to work today because {slot}.",
+      "templateSo": "Ma imaan karo shaqada maanta maxaa yeelay {slot}.",
+      "grammarBridgeSo": "Haddii aadan shaqada tagi karin, hore u wac maamulaha oo dhah 'I cannot come to work today because...'.",
+      "sceneSvg": "svg/scene_work.svg",
+      "slots": [
+        { "id": "opt_w_sick", "wordEn": "I am sick", "wordSo": "waan xanuunsanahay", "fullSentenceEn": "I cannot come to work today because I am sick.", "fullSentenceSo": "Ma imaan karo shaqada maanta maxaa yeelay waan xanuunsanahay.", "svgAsset": "svg/opt_fever.svg", "soundTraps": [] },
+        { "id": "opt_w_emergency", "wordEn": "I have a family emergency", "wordSo": "xaalad degdeg ah baa jirta", "fullSentenceEn": "I cannot come to work today because I have a family emergency.", "fullSentenceSo": "Ma imaan karo shaqada maanta maxaa yeelay xaalad degdeg ah baa jirta.", "svgAsset": "svg/opt_chat.svg", "soundTraps": ["V_F"] },
+        { "id": "opt_w_child", "wordEn": "my child is unwell", "wordSo": "ilmahayga ayaa xanuunsan", "fullSentenceEn": "I cannot come to work today because my child is unwell.", "fullSentenceSo": "Ma imaan karo shaqada maanta maxaa yeelay ilmahayga ayaa xanuunsan.", "svgAsset": "svg/opt_headache.svg", "soundTraps": [] }
+      ]
+    },
+    {
+      "id": "frm_w_pay_01",
+      "packId": "pack_work_02",
+      "templateEn": "How much is the pay {slot}?",
+      "templateSo": "Meeqa weeye mushaharka {slot}?",
+      "grammarBridgeSo": "Marka aad mushahar weydiinayso, 'How much is the pay per hour?' waa hab cad oo edeb leh.",
+      "sceneSvg": "svg/scene_work.svg",
+      "slots": [
+        { "id": "opt_w_hourly", "wordEn": "per hour", "wordSo": "saacaddii", "fullSentenceEn": "How much is the pay per hour?", "fullSentenceSo": "Meeqa weeye mushaharka saacaddii?", "svgAsset": "svg/opt_pay.svg", "soundTraps": ["P_B", "TH"] },
+        { "id": "opt_w_weekly", "wordEn": "every week", "wordSo": "toddobaad walba", "fullSentenceEn": "How much is the pay every week?", "fullSentenceSo": "Meeqa weeye mushaharka toddobaad walba?", "svgAsset": "svg/opt_calendar.svg", "soundTraps": ["P_B", "V_F", "TH"] },
+        { "id": "opt_w_overtime", "wordEn": "for overtime", "wordSo": "waqtiga dheeraadka ah", "fullSentenceEn": "How much is the pay for overtime?", "fullSentenceSo": "Meeqa weeye mushaharka waqtiga dheeraadka ah?", "svgAsset": "svg/opt_clock.svg", "soundTraps": ["P_B", "V_F", "TH"] }
+      ]
+    },
+    {
+      "id": "frm_w_who_01",
+      "packId": "pack_work_02",
+      "templateEn": "Who should I talk to about {slot}?",
+      "templateSo": "Yaan kala hadlaa arrinta {slot}?",
+      "grammarBridgeSo": "'Who should I talk to about...?' waxaa loo isticmaalaa marka aadan aqoon qofka aad u tagayso (Yaan kala hadlaa...?).",
+      "sceneSvg": "svg/scene_work.svg",
+      "slots": [
+        { "id": "opt_w_schedule", "wordEn": "my schedule", "wordSo": "jadwalkayga shaqada", "fullSentenceEn": "Who should I talk to about my schedule?", "fullSentenceSo": "Yaan kala hadlaa arrinta jadwalkayga shaqada?", "svgAsset": "svg/opt_calendar.svg", "soundTraps": [] },
+        { "id": "opt_w_paycheck", "wordEn": "my paycheck", "wordSo": "jeegga mushaharkayga", "fullSentenceEn": "Who should I talk to about my paycheck?", "fullSentenceSo": "Yaan kala hadlaa arrinta jeegga mushaharkayga?", "svgAsset": "svg/opt_pay.svg", "soundTraps": ["P_B"] },
+        { "id": "opt_w_safety", "wordEn": "safety gear", "wordSo": "qalabka badbaadada", "fullSentenceEn": "Who should I talk to about safety gear?", "fullSentenceSo": "Yaan kala hadlaa arrinta qalabka badbaadada?", "svgAsset": "svg/opt_work.svg", "soundTraps": [] }
+      ]
+    },
+    {
+      "id": "frm_w_done_01",
+      "packId": "pack_work_02",
+      "templateEn": "I finished {slot} already.",
+      "templateSo": "Waan dhammeeyay {slot} hadda.",
+      "grammarBridgeSo": "Marka aad hawl dhammayso, ku dar erayga 'already' dhammaadka si aad u sheegto inaad horeba u qabatay.",
+      "sceneSvg": "svg/scene_work.svg",
+      "slots": [
+        { "id": "opt_w_clean", "wordEn": "cleaning the room", "wordSo": "nadiifinta qolka", "fullSentenceEn": "I finished cleaning the room already.", "fullSentenceSo": "Waan dhammeeyay nadiifinta qolka hadda.", "svgAsset": "svg/opt_work.svg", "soundTraps": ["TH"] },
+        { "id": "opt_w_pack", "wordEn": "packing the boxes", "wordSo": "xirxiridda sanaadiiqda", "fullSentenceEn": "I finished packing the boxes already.", "fullSentenceSo": "Waan dhammeeyay xirxiridda sanaadiiqda hadda.", "svgAsset": "svg/opt_paper.svg", "soundTraps": ["P_B", "TH"] },
+        { "id": "opt_w_check", "wordEn": "checking the list", "wordSo": "hubinta liiska", "fullSentenceEn": "I finished checking the list already.", "fullSentenceSo": "Waan dhammeeyay hubinta liiska hadda.", "svgAsset": "svg/opt_form.svg", "soundTraps": ["TH"] }
+      ]
+    },
+    {
+      "id": "frm_w_break_01",
+      "packId": "pack_work_02",
+      "templateEn": "May I take a short break {slot}?",
+      "templateSo": "Ma qaadan karaa nasasho gaaban {slot}?",
+      "grammarBridgeSo": "'May I take a short break?' waa codsi aad u edeb badan oo aad maamulaha kaga fasax qaadato nasasho.",
+      "sceneSvg": "svg/scene_work.svg",
+      "slots": [
+        { "id": "opt_w_now", "wordEn": "right now", "wordSo": "hadda", "fullSentenceEn": "May I take a short break right now?", "fullSentenceSo": "Ma qaadan karaa nasasho gaaban hadda?", "svgAsset": "svg/opt_clock.svg", "soundTraps": [] },
+        { "id": "opt_w_tenmin", "wordEn": "in ten minutes", "wordSo": "toban daqiiqo kadib", "fullSentenceEn": "May I take a short break in ten minutes?", "fullSentenceSo": "Ma qaadan karaa nasasho gaaban toban daqiiqo kadib?", "svgAsset": "svg/opt_clock.svg", "soundTraps": [] },
+        { "id": "opt_w_task", "wordEn": "after this task", "wordSo": "markaan hawshan dhammeeyo", "fullSentenceEn": "May I take a short break after this task?", "fullSentenceSo": "Ma qaadan karaa nasasho gaaban markaan hawshan dhammeeyo?", "svgAsset": "svg/opt_form.svg", "soundTraps": ["TH"] }
+      ]
+    }
+  ]
+}
