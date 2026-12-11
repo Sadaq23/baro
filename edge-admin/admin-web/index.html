@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HadalEng Admin Portal</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 20px; }
+    .wrap { max-width: 900px; margin: 0 auto; display: grid; gap: 16px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; }
+    input, button { padding: 8px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 13px; }
+    button { background: #0f766e; color: #fff; border: none; font-weight: 700; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #f1f5f9; }
+    .pro { color: #047857; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h2 style="margin:0 0 10px">HadalEng — Subscription & Login Monitor</h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap">
+        <input id="apiUrl" placeholder="Worker URL (https://hadaleng-auth...workers.dev)" style="flex:1; min-width:220px" />
+        <input id="adminKey" type="password" placeholder="Admin Secret" />
+        <button onclick="loadData()">Load Dashboard</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Subscribers & Users</h3>
+      <table>
+        <thead><tr><th>Phone</th><th>Plan</th><th>Expires</th><th>Devices</th><th>Actions</th></tr></thead>
+        <tbody id="usersBody"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Recent Logins (Android / iOS / Web)</h3>
+      <table>
+        <thead><tr><th>Time</th><th>Phone</th><th>Platform</th><th>Device</th></tr></thead>
+        <tbody id="logsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    function esc(s) {
+      const d = document.createElement('div');
+      d.textContent = String(s ?? '');
+      return d.innerHTML;
+    }
+    function cfg() {
+      return {
+        api: document.getElementById('apiUrl').value.replace(/\/$/, ''),
+        key: document.getElementById('adminKey').value
+      };
+    }
+    async function loadData() {
+      const { api, key } = cfg();
+      const res = await fetch(`${api}/api/admin/overview`, { headers: { 'X-Admin-Key': key } });
+      if (!res.ok) { alert('Auth failed'); return; }
+      const data = await res.json();
+
+      const uBody = document.getElementById('usersBody');
+      uBody.innerHTML = '';
+      for (const u of data.users) {
+        const exp = u.expires_at > Date.now() ? new Date(u.expires_at).toLocaleDateString() : 'Free';
+        const devs = JSON.parse(u.device_ids || '[]').length;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${esc(u.phone)}</td><td class="${u.plan === 'pro' ? 'pro' : ''}">${esc(u.plan)}</td><td>${esc(exp)}</td><td>${devs}/2</td><td></td>`;
+        const td = tr.lastElementChild;
+        const b1 = document.createElement('button');
+        b1.textContent = '+30d Pro';
+        b1.onclick = () => activateUser(u.phone, 30);
+        const b2 = document.createElement('button');
+        b2.textContent = 'Reset Devices';
+        b2.style.marginLeft = '6px';
+        b2.style.background = '#475569';
+        b2.onclick = () => resetDevices(u.phone);
+        td.append(b1, b2);
+        uBody.appendChild(tr);
+      }
+
+      const lBody = document.getElementById('logsBody');
+      lBody.innerHTML = '';
+      for (const l of data.logs) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${esc(new Date(l.logged_at).toLocaleString())}</td><td>${esc(l.phone)}</td><td>${esc(l.platform)}</td><td>${esc(l.device_id)}</td>`;
+        lBody.appendChild(tr);
+      }
+    }
+    async function activateUser(phone, days) {
+      const { api, key } = cfg();
+      await fetch(`${api}/api/admin/activate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Admin-Key': key },
+        body: JSON.stringify({ phone, days })
+      });
+      loadData();
+    }
+    async function resetDevices(phone) {
+      const { api, key } = cfg();
+      await fetch(`${api}/api/admin/reset-devices`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Admin-Key': key },
+        body: JSON.stringify({ phone })
+      });
+      loadData();
+    }
+  </script>
+</body>
+</html>

@@ -2,29 +2,7 @@ import Dexie, { type Table } from 'dexie';
 
 export type PackLevel = 'L0_BEGINNER' | 'L1_SENTENCE' | 'L2_ROLEPLAY';
 export type PackKind = 'starter_vocab' | 'sentence_frame' | 'dialogue' | 'street_speed';
-
-export interface StarterItem {
-  id: string;
-  titleEn: string;
-  titleSo: string;
-  phraseEn: string;
-  phraseSo: string;
-  tipSo: string;
-  svgAsset: string;
-  audioEnHash?: string | null;
-  audioSoHash?: string | null;
-}
-
-export interface StreetSpeedItem {
-  id: string;
-  streetPhrase: string;
-  bookPhrase: string;
-  exampleEn: string;
-  exampleSo: string;
-  tipSo: string;
-  distractorEn: string;
-  audioBookHash?: string | null;
-}
+export type SoundTrap = 'P_B' | 'V_F' | 'TH';
 
 export interface SlotOption {
   id: string;
@@ -35,7 +13,7 @@ export interface SlotOption {
   svgAsset: string;
   audioEnHash?: string | null;
   audioSoHash?: string | null;
-  soundTraps?: ('P_B' | 'V_F' | 'TH')[];
+  soundTraps?: SoundTrap[];
 }
 
 export interface SentenceFrame {
@@ -53,7 +31,7 @@ export interface DialogueOption {
   textEn: string;
   textSo: string;
   audioEnHash?: string | null;
-  soundTraps?: ('P_B' | 'V_F' | 'TH')[];
+  soundTraps?: SoundTrap[];
 }
 
 export interface DialogueTurn {
@@ -78,6 +56,29 @@ export interface DialogueScenario {
   closingAudioEnHash?: string | null;
 }
 
+export interface StarterItem {
+  id: string;
+  titleEn: string;
+  titleSo: string;
+  phraseEn: string;
+  phraseSo: string;
+  tipSo: string;
+  svgAsset: string;
+  audioEnHash?: string | null;
+  audioSoHash?: string | null;
+}
+
+export interface StreetSpeedItem {
+  id: string;
+  streetPhrase: string;
+  bookPhrase: string;
+  exampleEn: string;
+  exampleSo: string;
+  tipSo: string;
+  distractorEn: string;
+  audioBookHash?: string | null;
+}
+
 export interface PackIndexEntry {
   packId: string;
   version: number;
@@ -100,6 +101,27 @@ export interface StoredPack {
   items: unknown[];
 }
 
+export interface StoredWordRow {
+  id: string;
+  wordEn: string;
+  wordEnLower: string;
+  wordSo: string;
+  wordSoLower: string;
+  category: string;
+  svgAsset: string;
+  trapMask: number;
+  audioHash: string;
+  customExample: [string, string] | null;
+}
+
+export interface VoiceVaultClip {
+  id: string;        // 'week1_baseline' | 'latest_sample'
+  phraseEn: string;
+  mimeType: string;
+  audioBlob: Blob;
+  recordedAt: number;
+}
+
 export interface UserProgress {
   slotId: string;
   frameId: string;
@@ -118,9 +140,14 @@ export interface ItemScore {
 }
 
 export interface DailyStat {
-  dateKey: string; // YYYY-MM-DD
+  dateKey: string;
   xp: number;
   attempts: number;
+}
+
+export interface MetaEntry {
+  key: string;
+  value: string;
 }
 
 class AppDatabase extends Dexie {
@@ -128,6 +155,9 @@ class AppDatabase extends Dexie {
   progress!: Table<UserProgress, string>;
   itemScores!: Table<ItemScore, string>;
   dailyStats!: Table<DailyStat, string>;
+  wordPool!: Table<StoredWordRow, string>;
+  voiceVault!: Table<VoiceVaultClip, string>;
+  meta!: Table<MetaEntry, string>;
 
   constructor() {
     super('somali_eng_mvp_v2');
@@ -140,6 +170,15 @@ class AppDatabase extends Dexie {
       progress: 'slotId, frameId, lastPracticedAt',
       itemScores: 'slotId, packId, lastScore, lastAttemptAt',
       dailyStats: 'dateKey'
+    });
+    this.version(3).stores({
+      packs: 'packId, level, kind',
+      progress: 'slotId, frameId, lastPracticedAt',
+      itemScores: 'slotId, packId, lastScore, lastAttemptAt',
+      dailyStats: 'dateKey',
+      wordPool: 'id, wordEnLower, wordSoLower, category',
+      voiceVault: 'id, recordedAt',
+      meta: 'key'
     });
   }
 }

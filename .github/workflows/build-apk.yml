@@ -12,41 +12,39 @@ jobs:
   build-android-apk:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js 22
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
-
-      - name: Setup Java 21 (required for Capacitor Android)
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Install dependencies & build SvelteKit static app
+      - name: Build Web & Sync Capacitor
         run: |
           npm ci
           npm run build
           npx cap sync android
 
-      - name: Build Android APK
+      - name: Build Signed Release or Debug APK
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          SIGNING_STORE_PASS: ${{ secrets.ANDROID_STORE_PASS }}
+          SIGNING_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          SIGNING_KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
         run: |
           chmod +x android/gradlew
-          cd android
-          ./gradlew assembleDebug
-
-      - name: Copy APK with clean name
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk HadalEng.apk
-
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: HadalEng-APK
-          path: HadalEng.apk
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > android/app/release.keystore
+            export SIGNING_STORE_FILE="release.keystore"
+            cd android && ./gradlew assembleRelease
+            cp app/build/outputs/apk/release/app-release.apk ../HadalEng.apk
+          else
+            cd android && ./gradlew assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk ../HadalEng.apk
+          fi
 
       - name: Publish APK to GitHub Releases
         uses: softprops/action-gh-release@v2
