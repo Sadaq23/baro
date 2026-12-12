@@ -7,5 +7,5 @@ ALLOWED_ORIGIN = "*"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "hadaleng-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_name = "dheh-db"
+database_id = "2ae1594e-4244-446d-8221-51242c6d0f76"

@@ -134,7 +134,7 @@
 </script>
 
 <svelte:head>
-  <title>HadalEng</title>
+  <title>Dheh</title>
   <link rel="manifest" href="/manifest.webmanifest" />
 </svelte:head>
 
@@ -143,9 +143,9 @@
     <!-- Clean Minimal Header -->
     <header class="flex items-center justify-between gap-2">
       <button type="button" onclick={() => switchTab('HOME')} class="flex items-center gap-2.5 text-left">
-        <img src={safeSvgPath('svg/app_icon.svg')} alt="HadalEng" class="w-9 h-9 rounded-xl shadow-xs" />
+        <img src={safeSvgPath('svg/app_icon.svg')} alt="Dheh" class="w-9 h-9 rounded-xl shadow-xs" />
         <div>
-          <h1 class="text-lg font-extrabold text-slate-900 leading-none">HadalEng</h1>
+          <h1 class="text-lg font-extrabold text-slate-900 leading-none">Dheh</h1>
           <p class="text-[11px] font-semibold text-teal-700 mt-0.5">{stats.rank.titleSo}</p>
         </div>
       </button>
