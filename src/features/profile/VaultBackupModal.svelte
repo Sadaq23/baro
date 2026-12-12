@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Capacitor } from '@capacitor/core';
-  import { Copy, Download, Lock, Upload, WifiOff, X } from '@lucide/svelte';
+  import { Copy, Download, Lock, Share2, Upload, WifiOff, X } from '@lucide/svelte';
+  import { PUBLIC_SITE_URL } from '../../core/config/appMeta';
   import { exportCompactBackup, restoreCompactBackup } from '../../core/storage/BackupManager';
   import { cachePackAudio, evictPackAudio, isPackCached } from '../../core/audio/AudioCache';
   import type { StoredPack } from '../../core/storage/db';
@@ -25,6 +26,16 @@
       isPackCached(packs[0].items).then((ok) => (allOffline = ok));
     }
   });
+
+  async function shareApp() {
+    const shareUrl = `${PUBLIC_SITE_URL}/download`;
+    if (navigator.share) {
+      await navigator.share({ title: 'Dheh', text: 'Ku baro ku hadalka Ingiriisiga si deggan oo gaar ah:', url: shareUrl }).catch(() => {});
+    } else {
+      await navigator.clipboard.writeText(shareUrl).catch(() => {});
+      statusMsg = 'Link-ga app-ka waa la koobiyay!';
+    }
+  }
 
   async function handleCopyCode() {
     statusMsg = '';
@@ -145,6 +156,11 @@
         <span>Ka soo celi fayl (.hadal)</span>
         <input type="file" accept=".hadal,.txt" onchange={handleFile} class="hidden" />
       </label>
+
+      <button type="button" onclick={shareApp} class="w-full py-2.5 px-3 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold inline-flex items-center justify-center gap-1.5">
+        <Share2 class="w-3.5 h-3.5" />
+        <span>La Wadaag Asxaabta (Android & iPhone)</span>
+      </button>
 
       {#if statusMsg}
         <p class="text-xs bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-800">{statusMsg}</p>

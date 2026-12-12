@@ -1,7 +1,13 @@
 <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-  <rect width="512" height="512" rx="112" fill="#0D9488"/>
-  <path d="M112 184c0-35.3 28.7-64 64-64h160c35.3 0 64 28.7 64 64v104c0 35.3-28.7 64-64 64H212l-68 52v-52h-4c-15.5 0-28-12.5-28-28V184z" fill="#FFFFFF"/>
-  <rect x="196" y="204" width="24" height="64" rx="12" fill="#0D9488"/>
-  <rect x="244" y="176" width="24" height="120" rx="12" fill="#0D9488"/>
-  <rect x="292" y="204" width="24" height="64" rx="12" fill="#0D9488"/>
+  <defs>
+    <linearGradient id="dhehBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#dhehBg)"/>
+  <path d="M108 188c0-39.8 32.2-72 72-72h152c39.8 0 72 32.2 72 72v96c0 39.8-32.2 72-72 72H214l-74 54v-54h-4c-15.5 0-28-12.5-28-28V188z" fill="#FFFFFF"/>
+  <rect x="184" y="216" width="28" height="52" rx="14" fill="#0F766E"/>
+  <rect x="242" y="182" width="28" height="120" rx="14" fill="#0F766E"/>
+  <rect x="300" y="198" width="28" height="88" rx="14" fill="#0F766E"/>
 </svg>

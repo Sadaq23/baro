@@ -4,7 +4,7 @@
   import { queryWordPool } from '../../core/storage/ContentRepository';
   import { audioEngine } from '../../core/audio/AudioEngine';
   import { safeAudioUrl } from '../../core/security/sanitize';
-  import ReciteStudio from '../practice/ReciteStudio.svelte';
+  import PracticeCard from '../practice/PracticeCard.svelte';
 
   interface Props {
     initialWord?: StoredWordRow | null;
@@ -118,17 +118,12 @@
       </button>
     </div>
 
-    <ReciteStudio
+    <PracticeCard
       itemId={selectedWord.id}
       promptSo={activeWordMeta.promptSo}
       targetEn={activeWordMeta.targetEn}
       audioEnFile={selectedWord.audioHash}
       soundTraps={activeWordMeta.traps}
-      gapTemplateEn={activeWordMeta.templateEn}
-      gapChoices={results.slice(0, 4).some((r) => r.id === selectedWord?.id)
-        ? results.slice(0, 4).map((r) => ({ id: r.id, labelEn: r.wordEn, labelSo: r.wordSo }))
-        : [selectedWord, ...results.slice(0, 3)].map((r) => ({ id: r.id, labelEn: r.wordEn, labelSo: r.wordSo }))}
-      correctGapId={selectedWord.id}
       {onPassed}
     />
   </div>
